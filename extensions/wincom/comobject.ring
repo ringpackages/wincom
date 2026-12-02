@@ -12,8 +12,10 @@
 	Arguments can be Ring values, COMObject objects, or values created by com_null(), com_date(), ...
 */
 
+# A COM object: get and set properties, call methods, walk collections and receive events. Objects returned by its methods are COMObject objects too
 class COMObject
 
+	# The COM object (a C pointer)
 	pObject = NULL
 
 	/*
@@ -83,11 +85,14 @@ class COMObject
 		return aOutput
 
 	/*
-		The interface name (like _Connection) and the list of members [cName, cKind, nParameters]
+		The interface name of the object (like _Connection)
 	*/
 	func typeName
 		return com_typename(pObject)
 
+	/*
+		The list of the members of the object: [cName, cKind, nParameters]
+	*/
 	func members
 		return com_members(pObject)
 

@@ -10,8 +10,10 @@
 	com_seteventarg() and com_seteventresult()
 */
 
+# Receives the events of a COM object (connection points) and runs Ring code for each event
 class COMEvents
 
+	# The events connection (a C pointer)
 	pEvents = NULL
 
 	/*
