@@ -3,9 +3,13 @@ title: Getting started
 lead: Install the package and make the first COM calls.
 ---
 
-## Installation
+## Install
 
-	ringpm install wincom from ringpackages
+Install the package with **RingPM**, the Ring package manager, in one step:
+
+```bash
+ringpm install wincom from ringpackages
+```
 
 The package includes `ring_wincom.dll` (64-bit) for MS-Windows. COM is available on MS-Windows only.
 
