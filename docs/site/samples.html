@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samples · WinCOM</title>
+<meta name="description" content="The sample programs of the package, with a screenshot of the GUI application.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">C</span>WinCOM<small>COM for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="samples.html" class="cur">Samples</a>
+<h4>Reference</h4>
+<a href="api.html">Functions and classes</a>
+<a href="errors.html">Error messages</a>
+<a href="source.html">Source reference</a>
+<h4>Guides</h4>
+<a href="vb.html">From VBScript and Visual Basic</a>
+<a href="threads-dcom.html">Threads and DCOM</a>
+<a href="access.html">Access and limitations</a>
+</nav>
+<main>
+<article>
+<h1>Samples</h1><p class="lead">The sample programs of the package, with a screenshot of the GUI application.</p>
+<p>The samples are in <code>ring/samples/UsingWinCOM</code>.</p>
+<div class="tablewrap"><table><thead><tr><th>Sample</th><th>Description</th></tr></thead><tbody><tr><td><code>test01_scripting_dictionary.ring</code></td><td><code>com_createobject()</code>, <code>com_invoke()</code>, <code>com_get()</code>, <code>com_set()</code>, <code>com_items()</code> using <code>Scripting.Dictionary</code></td></tr><tr><td><code>test02_filesystemobject.ring</code></td><td>Drives, folders and Unicode text files using <code>Scripting.FileSystemObject</code></td></tr><tr><td><code>test03_comobject_class.ring</code></td><td>The <code>COMObject</code> class: <code>WScript.Shell</code>, environment variables, running commands, braces, members</td></tr><tr><td><code>test04_create_access_database.ring</code></td><td>Create a Microsoft Access database (ADOX), create tables and indexes (SQL), read the structure (ADOX Catalog)</td></tr><tr><td><code>test05_insert_and_select.ring</code></td><td><code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>, <code>SELECT</code>, fields, Null values and aggregate functions</td></tr><tr><td><code>test06_parameters.ring</code></td><td><code>ADODB.Command</code> with parameters (Unicode, quotes and SQL injection are safe)</td></tr><tr><td><code>test07_recordset_editing.ring</code></td><td><code>ADODB.Recordset</code>: <code>AddNew</code>, <code>Update</code>, <code>Delete</code>, <code>Find</code>, <code>Filter</code>, <code>Sort</code></td></tr><tr><td><code>test08_getrows_and_schema.ring</code></td><td><code>GetRows()</code>, <code>com_rowsfromcolumns()</code>, <code>OpenSchema()</code> (tables and columns)</td></tr><tr><td><code>test09_transactions.ring</code></td><td><code>BeginTrans()</code>, <code>CommitTrans()</code>, <code>RollbackTrans()</code></td></tr><tr><td><code>test10_errors.ring</code></td><td>Errors from COM objects and from the database engine, <code>Connection.Errors</code></td></tr><tr><td><code>test11_export_data.ring</code></td><td>Export to CSV (<code>GetString()</code> + <code>ADODB.Stream</code>) and XML (<code>Recordset.Save()</code>), binary data</td></tr><tr><td><code>test12_access_to_excel.ring</code></td><td>Copy the data of an Access database to an Excel workbook (needs Microsoft Excel)</td></tr><tr><td><code>test13_unit_tests.ring</code></td><td>Unit tests</td></tr><tr><td><code>test14_wmi.ring</code></td><td>System information using WMI (<code>com_getobject("winmgmts:")</code>)</td></tr><tr><td><code>test15_byref_and_named_args.ring</code></td><td><code>com_byref()</code> (<code>RecordsAffected</code>) and <code>com_named()</code> (<code>Recordset.Open()</code> with named arguments)</td></tr><tr><td><code>test16_ado_events.ring</code></td><td>ADO events: log the SQL statements and cancel <code>DROP</code> statements</td></tr><tr><td><code>test17_excel_events.ring</code></td><td>Excel events: <code>SheetChange</code>, <code>NewWorkbook</code>, cancel <code>BeforeClose</code> (needs Microsoft Excel)</td></tr><tr><td><code>test18_adox_objects.ring</code></td><td>Create tables, primary and foreign keys and indexes using the ADOX objects</td></tr><tr><td><code>test19_access_queries.ring</code></td><td>Saved queries: views, parameter queries and action queries</td></tr><tr><td><code>test20_compact_database.ring</code></td><td>Compact a database using DAO (<code>.accdb</code>) or JRO (<code>.mdb</code>, Ring 32-bit)</td></tr><tr><td><code>test21_products_gui.ring</code></td><td>A GUI application (RingQt): search, add, delete and edit the records of an Access table</td></tr><tr><td><code>test22_excel_2d_arrays.ring</code></td><td>Export to Excel using <code>com_matrix()</code> (one call for all the cells), formats, a formula and a chart (needs Microsoft Excel)</td></tr><tr><td><code>test23_word_report.ring</code></td><td>A Word report (heading, paragraph and table) from an Access table, saved as <code>.docx</code> and <code>.pdf</code> (needs Microsoft Word)</td></tr><tr><td><code>test24_msxml.ring</code></td><td>XML using MSXML: create, save, load, XPath queries and parse errors</td></tr><tr><td><code>test25_com_explorer.ring</code></td><td>Print the properties, methods (with the parameter names and descriptions) and events of a COM object (<code>ring test25_com_explorer.ring ADODB.Connection</code>)</td></tr><tr><td><code>test26_generate_constants.ring</code></td><td>Read the constants of a type library using <code>com_constants()</code> and generate a Ring file (<code>ring test26_generate_constants.ring Excel.Application excelconstants.ring</code>)</td></tr><tr><td><code>test27_excel_and_csv_files.ring</code></td><td>Create and read Excel workbooks and CSV files using ADO (without Microsoft Excel), and import prices from a workbook into an Access table</td></tr><tr><td><code>test28_threads.ring</code></td><td>Using COM objects from many threads (RingThreads)</td></tr><tr><td><code>test29_wmi_events.ring</code></td><td>Asynchronous WMI events: know when processes start and stop (<code>WbemScripting.SWbemSink</code> and <code>com_processmessages()</code>)</td></tr><tr><td><code>test30_files_in_access.ring</code></td><td>Store files (binary data) in an Access table, read them using <code>Field.Value</code> and <code>GetChunk()</code>, and save them using <code>ADODB.Stream</code></td></tr><tr><td><code>test31_shell_application.ring</code></td><td>Windows Shell (<code>Shell.Application</code>): folder items, the details that Windows Explorer shows, properties and verbs</td></tr></tbody></table></div>
+<p>The Microsoft Access samples use <code>accesshelper.ring</code>. It selects the provider (<code>Microsoft.ACE.OLEDB.16.0</code>, <code>Microsoft.ACE.OLEDB.12.0</code> or <code>Microsoft.Jet.OLEDB.4.0</code>), creates the sample database and the <code>Products</code> table, and prints Recordsets as tables. The samples delete the database files at the end. The Office samples keep the files that they create (<code>products.xlsx</code>, <code>products_2d.xlsx</code>, <code>products_report.docx</code> and <code>products_report.pdf</code>), and <code>test26_generate_constants.ring</code> keeps the generated file (<code>adoconstants.ring</code>).</p>
+<p>Screen shot of <code>test21_products_gui.ring</code>:</p>
+<figure class="shot"><img src="img/wincom_shot1.png" alt="Products GUI" loading="lazy"><figcaption>Products GUI</figcaption></figure>
+<p>Output of <code>test05_insert_and_select.ring</code> (first part):</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>All the products:
+
+ID | Name      | Category   | Price | Quantity | Added      | InStock | Notes
+---+-----------+------------+-------+----------+------------+---------+--------------
+1  | Product A | Category 1 | 10.50 | 100      | 2026-01-05 | 1       | First product
+2  | Product B | Category 1 | 25    | 0        | 2026-01-12 | 0       | (Null)
+3  | Product C | Category 2 | 7.25  | 42       | 2026-02-03 | 1       | Fragile
+4  | Product D | Category 2 | 99.99 | 5        | 2026-03-18 | 1       | (Null)
+5  | Product E | Category 3 | 3     | 250      | 2026-04-22 | 1       | Sold in packs</code></pre></div>
+<div class="pager"><a href="getting-started.html"><small>Previous</small>Getting started</a><a class="next" href="api.html"><small>Next</small>Functions and classes</a></div>
+<footer class="site">WinCOM - COM for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

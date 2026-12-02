@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started · WinCOM</title>
+<meta name="description" content="Install the package and make the first COM calls.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">C</span>WinCOM<small>COM for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html" class="cur">Getting started</a>
+<a href="samples.html">Samples</a>
+<h4>Reference</h4>
+<a href="api.html">Functions and classes</a>
+<a href="errors.html">Error messages</a>
+<a href="source.html">Source reference</a>
+<h4>Guides</h4>
+<a href="vb.html">From VBScript and Visual Basic</a>
+<a href="threads-dcom.html">Threads and DCOM</a>
+<a href="access.html">Access and limitations</a>
+</nav>
+<main>
+<article>
+<h1>Getting started</h1><p class="lead">Install the package and make the first COM calls.</p>
+<h2 id="installation">Installation<a class="anchor" href="#installation">#</a></h2>
+<p>ringpm install wincom from ringpackages</p>
+<p>The package includes <code>ring_wincom.dll</code> (64-bit) for MS-Windows. COM is available on MS-Windows only.</p>
+<p>The Microsoft Access samples need the <strong>Microsoft Access Database Engine</strong> (the ACE OLE DB provider). It's installed with Microsoft Office, or can be installed using the <em>Microsoft Access Database Engine Redistributable</em>. Ring 64-bit needs the 64-bit engine. Ring 32-bit can also use the <code>Microsoft.Jet.OLEDB.4.0</code> provider (<code>.mdb</code> files), which is part of MS-Windows.</p>
+<h2 id="using-the-functions">Using the functions<a class="anchor" href="#using-the-functions">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"wincom.ring"</span>
+
+oDict = com_createobject(<span class="s">"Scripting.Dictionary"</span>)
+
+com_invoke(oDict, <span class="s">"Add"</span>, <span class="s">"apple"</span>, <span class="n">5</span>)               <span class="c"># Call a method</span>
+com_set(oDict, <span class="s">'Item("orange")'</span>, <span class="n">12</span>)               <span class="c"># Set a property</span>
+? com_get(oDict, <span class="s">"Count"</span>)                          <span class="c"># 2</span>
+? com_get(oDict, <span class="s">'Item("apple")'</span>)                  <span class="c"># 5</span>
+? com_get(oDict, <span class="s">"Item"</span>, <span class="s">"orange"</span>)                 <span class="c"># 12 (Arguments after the name)</span>
+? com_invoke(oDict, <span class="s">"Keys"</span>)                        <span class="c"># ["apple", "orange"]</span></code></pre></div>
+<h2 id="using-the-comobject-class">Using the COMObject class<a class="anchor" href="#using-the-comobject-class">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"wincom.ring"</span>
+
+oShell = <span class="k">new</span> <span class="t">COMObject</span>(<span class="s">"WScript.Shell"</span>)
+? oShell.<span class="f">invoke</span>(<span class="s">"ExpandEnvironmentStrings"</span>, [<span class="s">"%WINDIR%"</span>])
+
+oDict = <span class="k">new</span> <span class="t">COMObject</span>(<span class="s">"Scripting.Dictionary"</span>)
+oDict {
+	invoke(<span class="s">"Add"</span>, [<span class="s">"one"</span>, <span class="n">1</span>])
+	setPropArgs(<span class="s">"Item"</span>, [<span class="s">"two"</span>], <span class="n">2</span>)
+	? getProp(<span class="s">"Count"</span>)                             <span class="c"># 2</span>
+}</code></pre></div>
+<h2 id="creating-a-microsoft-access-database">Creating a Microsoft Access database<a class="anchor" href="#creating-a-microsoft-access-database">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"wincom.ring"</span>
+
+cConnection = <span class="s">"Provider=Microsoft.ACE.OLEDB.12.0;Data Source="</span> + currentdir() + <span class="s">"\Shop.accdb"</span>
+
+<span class="c"># ADOX.Catalog.Create() creates the file and returns an open ADODB.Connection</span>
+oCatalog = com_createobject(<span class="s">"ADOX.Catalog"</span>)
+oConnection = com_invoke(oCatalog, <span class="s">"Create"</span>, cConnection)
+
+com_invoke(oConnection, <span class="s">"Execute"</span>, <span class="s">"CREATE TABLE Products (ID COUNTER PRIMARY KEY, Name TEXT(50), Price CURRENCY, Added DATETIME)"</span>)
+com_invoke(oConnection, <span class="s">"Execute"</span>, <span class="s">"INSERT INTO Products (Name, Price, Added) VALUES ('Product A', 10.5, #2026-01-05#)"</span>)
+
+<span class="c"># Add records using a Recordset</span>
+oRecordset = com_createobject(<span class="s">"ADODB.Recordset"</span>)
+com_invoke(oRecordset, <span class="s">"Open"</span>, <span class="s">"Products"</span>, oConnection, adOpenKeyset, adLockOptimistic, adCmdTable)
+com_invoke(oRecordset, <span class="s">"AddNew"</span>, [<span class="s">"Name"</span>, <span class="s">"Price"</span>, <span class="s">"Added"</span>], [<span class="s">"Product B"</span>, <span class="n">25</span>, com_date(<span class="s">"2026-02-01"</span>)])
+com_invoke(oRecordset, <span class="s">"Close"</span>)
+
+<span class="c"># Read all the records in one call: aColumns[nField][nRow]</span>
+oRecordset = com_invoke(oConnection, <span class="s">"Execute"</span>, <span class="s">"SELECT Name, Price, Added FROM Products"</span>)
+aRows = com_rowsfromcolumns(com_invoke(oRecordset, <span class="s">"GetRows"</span>))
+<span class="k">for</span> aRow <span class="k">in</span> aRows
+	? aRow[<span class="n">1</span>] + <span class="s">" | "</span> + aRow[<span class="n">2</span>] + <span class="s">" | "</span> + aRow[<span class="n">3</span>]
+<span class="k">next</span>
+com_invoke(oRecordset, <span class="s">"Close"</span>)
+com_invoke(oConnection, <span class="s">"Close"</span>)</code></pre></div>
+<p>Output:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>Product A | 10.50 | 2026-01-05
+Product B | 25 | 2026-02-01</code></pre></div>
+<h2 id="events">Events<a class="anchor" href="#events">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>oEvents = com_connectevents(oConnection)                  <span class="c"># ADODB.Connection events</span>
+com_onevent(oEvents, <span class="s">"WillExecute"</span>, <span class="s">"onWillExecute()"</span>)
+
+<span class="k">func</span> <span class="f">onWillExecute</span>
+	aArgs = com_eventargs()                                <span class="c"># [Source, CursorType, LockType, Options, adStatus, ...]</span>
+	? <span class="s">"SQL: "</span> + aArgs[<span class="n">1</span>]
+	<span class="k">if</span> substr(upper(aArgs[<span class="n">1</span>]), <span class="s">"DROP "</span>)
+		com_seteventarg(<span class="n">5</span>, adStatusCancel)                 <span class="c"># Cancel the command</span>
+	<span class="k">ok</span></code></pre></div>
+<h2 id="byref-and-named-arguments">ByRef and named arguments<a class="anchor" href="#byref-and-named-arguments">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>oAffected = com_byref(<span class="n">0</span>)
+com_invoke(oConnection, <span class="s">"Execute"</span>, <span class="s">"DELETE FROM Products WHERE Quantity = 0"</span>, oAffected)
+? <span class="s">"Deleted: "</span> + com_byrefvalue(oAffected)
+
+com_invoke(oRecordset, <span class="s">"Open"</span>, com_named(<span class="s">"Source"</span>, <span class="s">"Products"</span>), com_named(<span class="s">"ActiveConnection"</span>, oConnection),
+	   com_named(<span class="s">"CursorType"</span>, adOpenStatic))</code></pre></div>
+<h2 id="using-parameters">Using parameters<a class="anchor" href="#using-parameters">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>oCommand = com_createobject(<span class="s">"ADODB.Command"</span>)
+com_setref(oCommand, <span class="s">"ActiveConnection"</span>, oConnection)        <span class="c"># Like: Set oCommand.ActiveConnection = oConnection</span>
+com_set(oCommand, <span class="s">"CommandText"</span>, <span class="s">"SELECT Name FROM Products WHERE Price &gt;= ?"</span>)
+com_invoke(oCommand, <span class="s">"Parameters.Append"</span>,
+	com_invoke(oCommand, <span class="s">"CreateParameter"</span>, <span class="s">"pPrice"</span>, adCurrency, adParamInput, <span class="n">0</span>, <span class="n">20</span>))
+oRecordset = com_invoke(oCommand, <span class="s">"Execute"</span>)</code></pre></div>
+<div class="pager"><a href="index.html"><small>Previous</small>Overview</a><a class="next" href="samples.html"><small>Next</small>Samples</a></div>
+<footer class="site">WinCOM - COM for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Source reference · WinCOM</title>
+<meta name="description" content="The Ring files of the package, made from their comments with the reference directive.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">C</span>WinCOM<small>COM for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="samples.html">Samples</a>
+<h4>Reference</h4>
+<a href="api.html">Functions and classes</a>
+<a href="errors.html">Error messages</a>
+<a href="source.html" class="cur">Source reference</a>
+<h4>Guides</h4>
+<a href="vb.html">From VBScript and Visual Basic</a>
+<a href="threads-dcom.html">Threads and DCOM</a>
+<a href="access.html">Access and limitations</a>
+</nav>
+<main>
+<article>
+<h1>Source reference</h1><p class="lead">The Ring files of the package, made from their comments with the reference directive.</p>
+<p>The <code>com_*()</code> functions that are written in C (<code>ring_wincom.c</code>) are described in <a href="api.html">Functions and classes</a>. The Ring files are:</p>
+<h2 id="names">Names<a class="anchor" href="#names">#</a></h2>
+<p class="refindex"><a href="#fn-com_bool"><code>com_bool</code></a> &middot; <a href="#fn-com_bytes"><code>com_bytes</code></a> &middot; <a href="#fn-com_currency"><code>com_currency</code></a> &middot; <a href="#fn-com_date"><code>com_date</code></a> &middot; <a href="#fn-com_double"><code>com_double</code></a> &middot; <a href="#fn-com_empty"><code>com_empty</code></a> &middot; <a href="#fn-com_missing"><code>com_missing</code></a> &middot; <a href="#fn-com_null"><code>com_null</code></a> &middot; <a href="#fn-com_rowsfromcolumns"><code>com_rowsfromcolumns</code></a> &middot; <a href="#fn-com_version"><code>com_version</code></a> &middot; <a href="#fn-com_wasnull"><code>com_wasnull</code></a> &middot; <a href="#class-COMEvents"><code>COMEvents</code></a> &middot; <a href="#class-COMObject"><code>COMObject</code></a></p>
+<h2 id="functionsring">functions.ring<a class="anchor" href="#functionsring">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Function</th><th>Description</th></tr></thead><tbody><tr id="fn-com_version"><td><code>com_version()</code></td><td>The library version</td></tr><tr id="fn-com_null"><td><code>com_null()</code></td><td>Null (Like Null in Visual Basic, for example to store Null in a database field)</td></tr><tr id="fn-com_empty"><td><code>com_empty()</code></td><td>Empty (Like Empty in Visual Basic)</td></tr><tr id="fn-com_missing"><td><code>com_missing()</code></td><td>Missing optional parameter (Skip a parameter and pass the next one)</td></tr><tr id="fn-com_bool"><td><code>com_bool(lValue)</code></td><td>Boolean (True/False), lValue is a number (0 = False, other values = True)</td></tr><tr id="fn-com_date"><td><code>com_date(cDate)</code></td><td>Date, cDate is a string: "YYYY-MM-DD" or "YYYY-MM-DD HH:MM:SS"</td></tr><tr id="fn-com_currency"><td><code>com_currency(nValue)</code></td><td>Currency (Four digits after the decimal point)</td></tr><tr id="fn-com_double"><td><code>com_double(nValue)</code></td><td>Double (Numbers without fractions are passed as Long (VT_I4) by default)</td></tr><tr id="fn-com_bytes"><td><code>com_bytes(cData)</code></td><td>Binary data (Byte array), cData is a Ring string</td></tr><tr id="fn-com_wasnull"><td><code>com_wasnull()</code></td><td>Returns 1 if the last value was Null (Null is returned as "")</td></tr><tr id="fn-com_rowsfromcolumns"><td><code>com_rowsfromcolumns(aColumns)</code></td><td>Convert ADO Recordset.GetRows() output (aData[nField][nRow]) to a list of rows (aRows[nRow][nField])</td></tr></tbody></table></div>
+<h2 id="comobjectring">comobject.ring<a class="anchor" href="#comobjectring">#</a></h2>
+<h3 id="class-COMObject"><code>COMObject</code></h3><div class="tablewrap"><table><thead><tr><th>Attribute</th><th>Value</th><th>Description</th></tr></thead><tbody><tr><td><code>pObject</code></td><td><code>NULL</code></td><td></td></tr></tbody></table></div><div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr id="m-COMObject-init"><td><code>init(vValue)</code></td><td>vValue is a ProgID ("ADODB.Connection"), a CLSID ("{...}") or a COM object (C pointer)</td></tr><tr id="m-COMObject-getProp"><td><code>getProp(cPath)</code></td><td>Get a property value, cPath can be "Name", "Fields.Count", 'Fields("Name").Value', ...</td></tr><tr id="m-COMObject-getPropArgs"><td><code>getPropArgs(cPath, aArgs)</code></td><td>Get a property that has arguments, like Item(nIndex) or Cells(nRow, nColumn)</td></tr><tr id="m-COMObject-setProp"><td><code>setProp(cPath, vValue)</code></td><td>Set a property value</td></tr><tr id="m-COMObject-setPropArgs"><td><code>setPropArgs(cPath, aArgs, vValue)</code></td><td>Set a property that has arguments, like Item(cKey)</td></tr><tr id="m-COMObject-setPropRef"><td><code>setPropRef(cPath, oValue)</code></td><td>Set a property to a COM object (Like Set x.Property = Object in Visual Basic)</td></tr><tr id="m-COMObject-invoke"><td><code>invoke(cMethod, aArgs)</code></td><td>Call a method, aArgs is a list of arguments</td></tr><tr id="m-COMObject-items"><td><code>items()</code></td><td>The items of a collection (Like For Each in Visual Basic)</td></tr><tr id="m-COMObject-typeName"><td><code>typeName()</code></td><td>The interface name (like _Connection) and the list of members [cName, cKind, nParameters]</td></tr><tr id="m-COMObject-members"><td><code>members()</code></td><td></td></tr><tr id="m-COMObject-events"><td><code>events()</code></td><td>Receive the events of the object (The default events interface), returns a COMEvents object</td></tr><tr id="m-COMObject-isSame"><td><code>isSame(oOther)</code></td><td>Returns 1 if oOther is the same COM object (COMObject or C pointer)</td></tr><tr id="m-COMObject-pointer"><td><code>pointer()</code></td><td>The COM object (C pointer), used by the com_*() functions</td></tr><tr id="m-COMObject-isValid"><td><code>isValid()</code></td><td>Returns 1 if the object can be used (created and not released)</td></tr><tr id="m-COMObject-release"><td><code>release()</code></td><td>Release the COM object now (The Ring garbage collector does that when the object is deleted)</td></tr></tbody></table></div>
+<h2 id="comeventsring">comevents.ring<a class="anchor" href="#comeventsring">#</a></h2>
+<h3 id="class-COMEvents"><code>COMEvents</code></h3><div class="tablewrap"><table><thead><tr><th>Attribute</th><th>Value</th><th>Description</th></tr></thead><tbody><tr><td><code>pEvents</code></td><td><code>NULL</code></td><td></td></tr></tbody></table></div><div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr id="m-COMEvents-init"><td><code>init(vValue)</code></td><td>vValue is a COM object (C pointer or COMObject), or a list: [oObject, cInterface] cInterface is the name of the events interface (like "ConnectionEvents") or its IID ("{...}")</td></tr><tr id="m-COMEvents-onEvent"><td><code>onEvent(cEvent, cCode)</code></td><td>Run the Ring code when the event happens ("*" for all the events, "" code removes the handler)</td></tr><tr id="m-COMEvents-names"><td><code>names()</code></td><td>The names of the events</td></tr><tr id="m-COMEvents-disconnect"><td><code>disconnect()</code></td><td>Stop receiving the events</td></tr><tr id="m-COMEvents-pointer"><td><code>pointer()</code></td><td>The events object (C pointer), used by the com_*() functions</td></tr></tbody></table></div>
+<h2 id="globalsring">globals.ring<a class="anchor" href="#globalsring">#</a></h2>
+<p>The constants of ADO and ADOX (<code>adOpenKeyset</code>, <code>adLockOptimistic</code>, <code>adVarWChar</code>, <code>adSchemaTables</code>, ...) are defined in <code>globals.ring</code>.</p>
+<details class="src"><summary>extensions/wincom/globals.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>extensions/wincom/globals.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	WinCOM - Global Constants
+*/</span>
+
+WINCOM_VERSION = <span class="s">"1.0.0"</span>
+
+<span class="c"># Modes used by com_dispatch()</span>
+COM_GET    = <span class="n">1</span>
+COM_INVOKE = <span class="n">2</span>
+COM_SET    = <span class="n">3</span>
+COM_SETREF = <span class="n">4</span>
+
+<span class="c"># VARIANT types (used by com_variant() and returned by com_lasttype())</span>
+VT_EMPTY    = <span class="n">0</span>
+VT_NULL     = <span class="n">1</span>
+VT_I2       = <span class="n">2</span>
+VT_I4       = <span class="n">3</span>
+VT_R4       = <span class="n">4</span>
+VT_R8       = <span class="n">5</span>
+VT_CY       = <span class="n">6</span>
+VT_DATE     = <span class="n">7</span>
+VT_BSTR     = <span class="n">8</span>
+VT_DISPATCH = <span class="n">9</span>
+VT_ERROR    = <span class="n">10</span>
+VT_BOOL     = <span class="n">11</span>
+VT_VARIANT  = <span class="n">12</span>
+VT_UNKNOWN  = <span class="n">13</span>
+VT_DECIMAL  = <span class="n">14</span>
+VT_I1       = <span class="n">16</span>
+VT_UI1      = <span class="n">17</span>
+VT_UI2      = <span class="n">18</span>
+VT_UI4      = <span class="n">19</span>
+VT_I8       = <span class="n">20</span>
+VT_UI8      = <span class="n">21</span>
+VT_INT      = <span class="n">22</span>
+VT_UINT     = <span class="n">23</span>
+VT_ARRAY    = <span class="n">8192</span>
+
+<span class="c"># ADO Constants (ADODB)</span>
+
+<span class="c"># CursorTypeEnum</span>
+adOpenForwardOnly = <span class="n">0</span>
+adOpenKeyset      = <span class="n">1</span>
+adOpenDynamic     = <span class="n">2</span>
+adOpenStatic      = <span class="n">3</span>
+
+<span class="c"># LockTypeEnum</span>
+adLockReadOnly        = <span class="n">1</span>
+adLockPessimistic     = <span class="n">2</span>
+adLockOptimistic      = <span class="n">3</span>
+adLockBatchOptimistic = <span class="n">4</span>
+
+<span class="c"># CursorLocationEnum</span>
+adUseServer = <span class="n">2</span>
+adUseClient = <span class="n">3</span>
+
+<span class="c"># CommandTypeEnum and ExecuteOptionEnum</span>
+adCmdText          = <span class="n">1</span>
+adCmdTable         = <span class="n">2</span>
+adCmdStoredProc    = <span class="n">4</span>
+adCmdUnknown       = <span class="n">8</span>
+adCmdTableDirect   = <span class="n">512</span>
+adExecuteNoRecords = <span class="n">128</span>
+
+<span class="c"># DataTypeEnum</span>
+adSmallInt       = <span class="n">2</span>
+adInteger        = <span class="n">3</span>
+adSingle         = <span class="n">4</span>
+adDouble         = <span class="n">5</span>
+adCurrency       = <span class="n">6</span>
+adDate           = <span class="n">7</span>
+adBSTR           = <span class="n">8</span>
+adBoolean        = <span class="n">11</span>
+adVariant        = <span class="n">12</span>
+adDecimal        = <span class="n">14</span>
+adTinyInt        = <span class="n">16</span>
+adUnsignedTinyInt = <span class="n">17</span>
+adBigInt         = <span class="n">20</span>
+adGUID           = <span class="n">72</span>
+adBinary         = <span class="n">128</span>
+adChar           = <span class="n">129</span>
+adWChar          = <span class="n">130</span>
+adNumeric        = <span class="n">131</span>
+adDBDate         = <span class="n">133</span>
+adDBTime         = <span class="n">134</span>
+adDBTimeStamp    = <span class="n">135</span>
+adVarChar        = <span class="n">200</span>
+adLongVarChar    = <span class="n">201</span>
+adVarWChar       = <span class="n">202</span>
+adLongVarWChar   = <span class="n">203</span>
+adVarBinary      = <span class="n">204</span>
+adLongVarBinary  = <span class="n">205</span>
+
+<span class="c"># ParameterDirectionEnum</span>
+adParamInput       = <span class="n">1</span>
+adParamOutput      = <span class="n">2</span>
+adParamInputOutput = <span class="n">3</span>
+adParamReturnValue = <span class="n">4</span>
+
+<span class="c"># ObjectStateEnum</span>
+adStateClosed    = <span class="n">0</span>
+adStateOpen      = <span class="n">1</span>
+adStateConnecting = <span class="n">2</span>
+adStateExecuting = <span class="n">4</span>
+adStateFetching  = <span class="n">8</span>
+
+<span class="c"># SchemaEnum (Connection.OpenSchema)</span>
+adSchemaColumns     = <span class="n">4</span>
+adSchemaIndexes     = <span class="n">12</span>
+adSchemaTables      = <span class="n">20</span>
+adSchemaPrimaryKeys = <span class="n">28</span>
+
+<span class="c"># AffectEnum, SearchDirectionEnum and GetRowsOptionEnum</span>
+adAffectCurrent  = <span class="n">1</span>
+adAffectGroup    = <span class="n">2</span>
+adAffectAll      = <span class="n">3</span>
+adSearchForward  = <span class="n">1</span>
+adSearchBackward = -<span class="n">1</span>
+adGetRowsRest    = -<span class="n">1</span>
+
+<span class="c"># PersistFormatEnum and SaveOptionsEnum (Recordset.Save, Stream.SaveToFile)</span>
+adPersistADTG       = <span class="n">0</span>
+adPersistXML        = <span class="n">1</span>
+adSaveCreateNotExist = <span class="n">1</span>
+adSaveCreateOverWrite = <span class="n">2</span>
+
+<span class="c"># StreamTypeEnum</span>
+adTypeBinary = <span class="n">1</span>
+adTypeText   = <span class="n">2</span>
+
+<span class="c"># EventStatusEnum (ADO events, the adStatus argument)</span>
+adStatusOK             = <span class="n">1</span>
+adStatusErrorsOccurred = <span class="n">2</span>
+adStatusCantDeny       = <span class="n">3</span>
+adStatusCancel         = <span class="n">4</span>
+adStatusUnwantedEvent  = <span class="n">5</span>
+
+<span class="c"># ADOX Constants (ADOX.Catalog)</span>
+
+<span class="c"># KeyTypeEnum</span>
+adKeyPrimary = <span class="n">1</span>
+adKeyForeign = <span class="n">2</span>
+adKeyUnique  = <span class="n">3</span>
+
+<span class="c"># ColumnAttributesEnum</span>
+adColFixed    = <span class="n">1</span>
+adColNullable = <span class="n">2</span></code></pre></div></details>
+<div class="pager"><a href="errors.html"><small>Previous</small>Error messages</a><a class="next" href="vb.html"><small>Next</small>From VBScript and Visual Basic</a></div>
+<footer class="site">WinCOM - COM for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

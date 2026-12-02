@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Error messages · WinCOM</title>
+<meta name="description" content="The errors that WinCOM raises and when.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">C</span>WinCOM<small>COM for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="samples.html">Samples</a>
+<h4>Reference</h4>
+<a href="api.html">Functions and classes</a>
+<a href="errors.html" class="cur">Error messages</a>
+<a href="source.html">Source reference</a>
+<h4>Guides</h4>
+<a href="vb.html">From VBScript and Visual Basic</a>
+<a href="threads-dcom.html">Threads and DCOM</a>
+<a href="access.html">Access and limitations</a>
+</nav>
+<main>
+<article>
+<h1>Error messages</h1><p class="lead">The errors that WinCOM raises and when.</p>
+<p>COM errors are raised as Ring errors (they can be caught using <code>try/catch</code>):</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>Error, WinCOM: &lt;Member&gt; : &lt;Source&gt; : &lt;Description&gt; (&lt;HRESULT&gt;)</code></pre></div>
+<p>For example:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>Error, WinCOM: Execute : Microsoft Access Database Engine : The Microsoft Access database engine cannot find the input table or query 'NoSuchTable'. Make sure it exists and that its name is spelled correctly (0x80040E37)
+Error, WinCOM: NoSuchProperty : Unknown name (0x80020006)
+Error, WinCOM: NoSuch.Object : Invalid class string (0x800401F3)</code></pre></div>
+<div class="tablewrap"><table><thead><tr><th>Error</th><th>When</th></tr></thead><tbody><tr><td><code>Error, WinCOM: The first parameter must be a COM object</code></td><td>The object is not a COM object, or it was released</td></tr><tr><td><code>Error, WinCOM: Bad member name or path: ...</code></td><td>The path is not valid (for example a missing <code>)</code> or quote)</td></tr><tr><td><code>Error, WinCOM: &lt;Member&gt; : The value is not a COM object (path: ...)</code></td><td>A member in the middle of the path doesn't return an object</td></tr><tr><td><code>Error, WinCOM: Ring objects can't be passed to COM (...)</code></td><td>A Ring object was passed to a <code>com_*()</code> function (pass <code>oObject.pointer()</code>, or use the <code>COMObject</code> methods)</td></tr><tr><td><code>Error, WinCOM: Event &lt;Name&gt; : &lt;Error&gt;</code></td><td>An error in an event handler (raised by the function that caused the event)</td></tr><tr><td><code>Error, WinCOM: The value is missing</code></td><td><code>com_set()</code>, <code>com_setref()</code> or <code>com_dispatch()</code> (<code>COM_SET</code>, <code>COM_SETREF</code>) without the value after the path</td></tr><tr><td><code>Error, WinCOM: Named arguments (com_named()) must be after the other arguments</code></td><td>A named argument is before a positional argument</td></tr><tr><td><code>Error, WinCOM: There is no active event (...)</code></td><td><code>com_eventargs()</code>, <code>com_eventname()</code>, <code>com_seteventarg()</code> or <code>com_seteventresult()</code> is used outside an event handler</td></tr><tr><td><code>Error, WinCOM: The COM technology is available on MS-Windows only</code></td><td><code>load "wincom.ring"</code> on another platform</td></tr></tbody></table></div>
+<div class="pager"><a href="api.html"><small>Previous</small>Functions and classes</a><a class="next" href="source.html"><small>Next</small>Source reference</a></div>
+<footer class="site">WinCOM - COM for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

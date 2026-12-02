@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Threads and DCOM · WinCOM</title>
+<meta name="description" content="COM from many threads, and objects on other computers.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">C</span>WinCOM<small>COM for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="samples.html">Samples</a>
+<h4>Reference</h4>
+<a href="api.html">Functions and classes</a>
+<a href="errors.html">Error messages</a>
+<a href="source.html">Source reference</a>
+<h4>Guides</h4>
+<a href="vb.html">From VBScript and Visual Basic</a>
+<a href="threads-dcom.html" class="cur">Threads and DCOM</a>
+<a href="access.html">Access and limitations</a>
+</nav>
+<main>
+<article>
+<h1>Threads and DCOM</h1><p class="lead">COM from many threads, and objects on other computers.</p>
+<h2 id="using-com-from-threads">Using COM from Threads<a class="anchor" href="#using-com-from-threads">#</a></h2>
+<p>Each thread has its own COM apartment (Single-Threaded Apartment) and its own state (the last error, the last type, the current event). COM is initialized for each thread by the first <code>com_*()</code> function that it calls. Create the COM objects in the thread that uses them: don't pass a COM object from one thread to another (see <code>test28_threads.ring</code>).</p>
+<h2 id="using-com-objects-on-other-computers-dcom">Using COM Objects on Other Computers (DCOM)<a class="anchor" href="#using-com-objects-on-other-computers-dcom">#</a></h2>
+<p><code>com_createobject(cProgID, cServer)</code> creates the object on another computer:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>oExcel = com_createobject(<span class="s">"Excel.Application"</span>, <span class="s">"SERVER01"</span>)
+? com_get(oExcel, <span class="s">"Version"</span>)
+com_invoke(oExcel, <span class="s">"Quit"</span>)</code></pre></div>
+<ul><li>The object is created using the account of the user that runs the program (there is no parameter for another user name and password).</li><li>Both computers must accept this account (the same domain, or the same user name and password on computers in a workgroup), and the other computer must allow it: DCOM is enabled, the launch and access permissions of the class (<code>dcomcnfg</code>) and the firewall.</li><li>The class must be an out-of-process server (an EXE, like the Microsoft Office applications). In-process classes (DLLs, like <code>Scripting.Dictionary</code>) can't be created on other computers.</li><li>The ProgID is converted using the registry of this computer, so the class must be registered on this computer too, or use its CLSID (<code>"{...}"</code>).</li><li>The security settings of COM (authentication and impersonation levels) are the default settings of Windows.</li><li>Events from objects on other computers need the other computer to call this computer, so this computer must accept these calls (they often fail between computers in a workgroup).</li><li><code>com_getactiveobject()</code> and <code>com_getobject()</code> use this computer only (the running objects are listed for each computer).</li><li>Tested on one computer only (the computer name, <code>localhost</code> and <code>127.0.0.1</code>), not with a real second computer.</li></ul>
+<p>For WMI (system information and management) on other computers, DCOM is not needed in the program, and other credentials can be used:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># The current user</span>
+oWMI = com_getobject(<span class="s">"winmgmts:\\SERVER01\root\cimv2"</span>)
+
+<span class="c"># Another user (SWbemLocator.ConnectServer(Server, Namespace, User, Password))</span>
+oLocator = com_createobject(<span class="s">"WbemScripting.SWbemLocator"</span>)
+oWMI = com_invoke(oLocator, <span class="s">"ConnectServer"</span>, <span class="s">"SERVER01"</span>, <span class="s">"root\cimv2"</span>, <span class="s">"DOMAIN\User"</span>, cPassword)
+aSystems = com_items(com_invoke(oWMI, <span class="s">"ExecQuery"</span>, <span class="s">"SELECT Caption FROM Win32_OperatingSystem"</span>))</code></pre></div>
+<div class="pager"><a href="vb.html"><small>Previous</small>From VBScript and Visual Basic</a><a class="next" href="access.html"><small>Next</small>Access and limitations</a></div>
+<footer class="site">WinCOM - COM for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From VBScript and Visual Basic · WinCOM</title>
+<meta name="description" content="The same code in VBScript or Visual Basic, and in Ring.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">C</span>WinCOM<small>COM for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="samples.html">Samples</a>
+<h4>Reference</h4>
+<a href="api.html">Functions and classes</a>
+<a href="errors.html">Error messages</a>
+<a href="source.html">Source reference</a>
+<h4>Guides</h4>
+<a href="vb.html" class="cur">From VBScript and Visual Basic</a>
+<a href="threads-dcom.html">Threads and DCOM</a>
+<a href="access.html">Access and limitations</a>
+</nav>
+<main>
+<article>
+<h1>From VBScript and Visual Basic</h1><p class="lead">The same code in VBScript or Visual Basic, and in Ring.</p>
+<p>Most COM examples on the web are written in VBScript, VBA or Visual Basic. This table shows the same code using WinCOM:</p>
+<div class="tablewrap"><table><thead><tr><th>VBScript / Visual Basic</th><th>Ring (WinCOM)</th></tr></thead><tbody><tr><td><code>Set o = CreateObject("ADODB.Connection")</code></td><td><code>o = com_createobject("ADODB.Connection")</code></td></tr><tr><td><code>Set o = GetObject("winmgmts:")</code></td><td><code>o = com_getobject("winmgmts:")</code></td></tr><tr><td><code>x = o.Property</code></td><td><code>x = com_get(o, "Property")</code></td></tr><tr><td><code>x = o.Item("key")</code></td><td><code>x = com_get(o, 'Item("key")')</code> or <code>com_get(o, "Item", "key")</code></td></tr><tr><td><code>x = rs.Fields("Name").Value</code></td><td><code>x = com_get(rs, 'Fields("Name").Value')</code></td></tr><tr><td><code>o.Property = 5</code></td><td><code>com_set(o, "Property", 5)</code></td></tr><tr><td><code>Set cmd.ActiveConnection = conn</code></td><td><code>com_setref(cmd, "ActiveConnection", conn)</code></td></tr><tr><td><code>o.Method 1, "a"</code></td><td><code>com_invoke(o, "Method", 1, "a")</code></td></tr><tr><td><code>x = o.Method(1, "a")</code></td><td><code>x = com_invoke(o, "Method", 1, "a")</code></td></tr><tr><td><code>o.Method , , 3</code> (skipped arguments)</td><td><code>com_invoke(o, "Method", com_missing(), com_missing(), 3)</code></td></tr><tr><td><code>o.Method Name:="x"</code></td><td><code>com_invoke(o, "Method", com_named("Name", "x"))</code></td></tr><tr><td><code>For Each x In o.Items ... Next</code></td><td><code>aItems = com_items(com_get(o, "Items"))</code> then <code>for x in aItems ... next</code></td></tr><tr><td><code>True</code>, <code>False</code></td><td><code>com_bool(1)</code>, <code>com_bool(0)</code></td></tr><tr><td><code>Null</code></td><td><code>com_null()</code></td></tr><tr><td><code>#2026-01-05#</code> (date)</td><td><code>com_date("2026-01-05")</code></td></tr><tr><td><code>If IsNull(x) Then</code></td><td><code>x = com_get(...)</code> then <code>if com_wasnull()</code></td></tr><tr><td><code>Set o = Nothing</code></td><td><code>com_release(o)</code> (or let the garbage collector release it)</td></tr><tr><td><code>On Error Resume Next</code> / <code>Err.Description</code></td><td><code>try ... catch ... done</code> / <code>cCatchError</code></td></tr><tr><td><code>Dim WithEvents o</code> ... <code>Sub o_Event(...)</code></td><td><code>oEvents = com_connectevents(o)</code> then <code>com_onevent(oEvents, "Event", "handler()")</code></td></tr><tr><td><code>DoEvents</code></td><td><code>com_processmessages()</code></td></tr><tr><td>Constants like <code>adOpenStatic</code></td><td>Defined in <code>globals.ring</code> (ADO), or read using <code>com_constants()</code></td></tr></tbody></table></div>
+<p>Each call costs less than 1 microsecond for in-process objects (like <code>Scripting.Dictionary</code> and ADO), including the path.</p>
+<div class="pager"><a href="source.html"><small>Previous</small>Source reference</a><a class="next" href="threads-dcom.html"><small>Next</small>Threads and DCOM</a></div>
+<footer class="site">WinCOM - COM for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

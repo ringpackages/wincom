@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Access and limitations · WinCOM</title>
+<meta name="description" content="Notes about Microsoft Access and the known limitations.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">C</span>WinCOM<small>COM for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="samples.html">Samples</a>
+<h4>Reference</h4>
+<a href="api.html">Functions and classes</a>
+<a href="errors.html">Error messages</a>
+<a href="source.html">Source reference</a>
+<h4>Guides</h4>
+<a href="vb.html">From VBScript and Visual Basic</a>
+<a href="threads-dcom.html">Threads and DCOM</a>
+<a href="access.html" class="cur">Access and limitations</a>
+</nav>
+<main>
+<article>
+<h1>Access and limitations</h1><p class="lead">Notes about Microsoft Access and the known limitations.</p>
+<h2 id="notes-about-microsoft-access">Notes about Microsoft Access<a class="anchor" href="#notes-about-microsoft-access">#</a></h2>
+<p>These notes are about the Microsoft Access Database Engine (ACE). The same problems happen in VBScript and Visual Basic:</p>
+<ul><li>Use <code>adDate</code> (not <code>adDBTimeStamp</code>) for date parameters. With <code>adDBTimeStamp</code> the day and the month may be swapped (depends on the regional settings).</li><li>Executing the same <code>INSERT</code> command again with new parameter values may swap the day and the month of dates, or fail with Boolean values (<code>Data type mismatch in criteria expression</code>). Create a new <code>ADODB.Command</code> for each record, or add the records using <code>Recordset.AddNew()</code>. Commands that read data (<code>SELECT</code>) can be executed many times.</li><li><code>ADOX.Catalog.Create()</code> creates the database file and returns an open connection. Close the connection to unlock the file.</li><li><code>Connection.Execute()</code> returns a forward-only Recordset: use <code>Recordset.Open()</code> with <code>adUseClient</code> (or <code>adOpenKeyset</code>/<code>adOpenStatic</code>) for <code>RecordCount</code>, <code>Find</code>, <code>Filter</code> and <code>Sort</code>.</li><li>In SQL statements, dates are written as <code>#2026-01-05#</code>.</li><li><code>ADOX.Catalog</code> keeps the objects that it read. Call <code>Tables.Refresh</code>, <code>Views.Refresh</code> or <code>Procedures.Refresh</code> after changing the database.</li><li>Saved queries: <code>CREATE VIEW</code> (SELECT queries) and <code>CREATE PROCEDURE</code> (parameter and action queries), executed using <code>adCmdStoredProc</code> or <code>EXECUTE QueryName 'Value'</code>.</li><li>Compacting a database needs DAO (<code>DAO.DBEngine.120</code>, installed with the engine); <code>JRO.JetEngine</code> is available for 32-bit programs only.</li><li>Excel workbooks and CSV files can be used like databases (<code>Extended Properties='Excel 12.0 Xml;HDR=YES'</code> or <code>'text;HDR=YES;FMT=Delimited'</code>), without Microsoft Excel. Excel text columns are Memo columns.</li><li>The engine of new Microsoft Office versions (ACE 16) refuses queries that read other files from an Access connection (like <code>SELECT * FROM [Excel 12.0 Xml;DATABASE=file].[Sheet$]</code>): the error is <code>Operation is not supported for this type of object</code>. Open a connection to the file instead (see <code>test27_excel_and_csv_files.ring</code>). Jet (Ring 32-bit) supports these queries.</li></ul>
+<h2 id="known-limitations">Known Limitations<a class="anchor" href="#known-limitations">#</a></h2>
+<ul><li>DCOM uses the account of the user that runs the program and the default security settings of COM (see <a href="threads-dcom.html#using-com-objects-on-other-computers-dcom">Using COM Objects on Other Computers</a>).</li></ul>
+<ul><li><code>ByRef</code> arguments must be created using <code>com_byref()</code>; other values are passed by value.</li><li>Events need an events interface that supports <code>IDispatch</code> (dispinterfaces, like ADO, Office and most Automation objects).</li><li>Objects that don't support <code>IDispatch</code> (early binding only interfaces) can't be used, except passing them to methods.</li><li>COM is initialized in the Single-Threaded Apartment of the thread that uses the functions (like Visual Basic). Don't share COM objects between Ring threads.</li><li>The OLE DB provider must have the same architecture as Ring (64-bit Ring needs a 64-bit provider).</li><li>Ring keeps some temporary values until the function returns, so a COM object may be released when the function returns (not immediately when the variable changes). Call <code>Close()</code> (for connections, recordsets and files), <code>Quit()</code> (for applications) or <code>com_release()</code> when you need it now.</li></ul>
+<div class="pager"><a href="threads-dcom.html"><small>Previous</small>Threads and DCOM</a><span></span></div>
+<footer class="site">WinCOM - COM for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

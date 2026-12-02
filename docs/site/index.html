@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview · WinCOM</title>
+<meta name="description" content="WinCOM lets Ring programs use COM objects: ADO and Microsoft Access, Excel, Word, WMI, scripting objects and more.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">C</span>WinCOM<small>COM for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html" class="cur">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="samples.html">Samples</a>
+<h4>Reference</h4>
+<a href="api.html">Functions and classes</a>
+<a href="errors.html">Error messages</a>
+<a href="source.html">Source reference</a>
+<h4>Guides</h4>
+<a href="vb.html">From VBScript and Visual Basic</a>
+<a href="threads-dcom.html">Threads and DCOM</a>
+<a href="access.html">Access and limitations</a>
+</nav>
+<main>
+<article>
+
+<h2 id="introduction">Introduction<a class="anchor" href="#introduction">#</a></h2>
+<p>WinCOM package for the Ring programming language</p>
+<p>COM (Component Object Model) is the MS-Windows technology that lets programs use objects provided by other programs and libraries. Many Windows components and applications provide COM objects:</p>
+<ul><li><strong>ADO</strong> (<code>ADODB.Connection</code>, <code>ADODB.Recordset</code>, <code>ADODB.Command</code>, ...) and <strong>ADOX</strong> (<code>ADOX.Catalog</code>): databases like Microsoft Access, SQL Server, Excel files, ... using OLE DB providers</li><li><strong>Scripting</strong> (<code>Scripting.Dictionary</code>, <code>Scripting.FileSystemObject</code>) and <strong>WScript</strong> (<code>WScript.Shell</code>)</li><li><strong>WMI</strong> (<code>winmgmts:</code>): system information and management</li><li><strong>Microsoft Office</strong> (<code>Excel.Application</code>, <code>Word.Application</code>, <code>Outlook.Application</code>, ...)</li></ul>
+<p>This package uses COM Automation (late binding using the <code>IDispatch</code> interface, like VBScript and Visual Basic), so any COM object that supports Automation can be used from Ring:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"wincom.ring"</span>
+
+oConnection = com_createobject(<span class="s">"ADODB.Connection"</span>)
+com_invoke(oConnection, <span class="s">"Open"</span>, <span class="s">"Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Data\Shop.accdb"</span>)
+oRecordset = com_invoke(oConnection, <span class="s">"Execute"</span>, <span class="s">"SELECT Name, Price FROM Products"</span>)
+<span class="k">while</span> ! com_get(oRecordset, <span class="s">"EOF"</span>)
+	? com_get(oRecordset, <span class="s">'Fields("Name").Value'</span>) + <span class="s">" : "</span> + 
+	  com_get(oRecordset, <span class="s">'Fields("Price").Value'</span>)
+	com_invoke(oRecordset, <span class="s">"MoveNext"</span>)
+<span class="k">end</span>
+com_invoke(oConnection, <span class="s">"Close"</span>)</code></pre></div>
+<h2 id="features">Features<a class="anchor" href="#features">#</a></h2>
+<ul><li>Create COM objects using the ProgID (<code>"ADODB.Connection"</code>) or the CLSID (<code>"{...}"</code>), get objects using monikers (<code>"winmgmts:"</code>, file names) or the running instance (<code>Excel.Application</code>)</li><li>Get and set properties, call methods, with any number of arguments</li><li>Paths: <code>"Fields.Count"</code>, <code>'Fields("Name").Value'</code>, <code>"Cells(2, 3).Value"</code> (one call instead of many)</li><li>Automatic conversion between Ring values and <code>VARIANT</code> values: numbers, UTF-8 strings (including <code>char(0)</code>), lists (arrays with many dimensions), COM objects, dates, booleans, binary data</li><li>Values that don't exist in Ring: <code>com_null()</code>, <code>com_empty()</code>, <code>com_missing()</code> (optional parameters), <code>com_bool()</code>, <code>com_date()</code>, <code>com_currency()</code>, <code>com_bytes()</code>, <code>com_variant()</code></li><li>Enumerate collections (like <code>For Each</code> in Visual Basic) using <code>com_items()</code></li><li>ByRef (output) arguments using <code>com_byref()</code> and <code>com_byrefvalue()</code>, like <code>RecordsAffected</code> in <code>Connection.Execute()</code></li><li>Named arguments (like <code>Name:=Value</code> in Visual Basic) using <code>com_named()</code></li><li>COM events (connection points): run Ring code when the object raises an event, read the event arguments and change the ByRef arguments (like cancelling an ADO command or closing an Excel workbook). Errors in the event handlers are raised by the function that caused the event</li><li>COM objects are released by the Ring garbage collector, or now using <code>com_release()</code></li><li>COM errors (with the description provided by the object, like the database engine error messages) are Ring errors, so they can be caught using <code>try/catch</code></li><li>Object-Oriented Programming using the <code>COMObject</code> and <code>COMEvents</code> classes</li><li>Explore objects: <code>com_typename()</code> and <code>com_members()</code> (from the type information)</li><li>ADO and ADOX constants (<code>adOpenKeyset</code>, <code>adLockOptimistic</code>, <code>adVarWChar</code>, <code>adSchemaTables</code>, ...)</li><li>Samples that use ADO, ADOX, DAO and JRO with Microsoft Access databases (create databases and tables, insert/update/delete, parameters, editing records, transactions, schema, saved queries, events, errors, export to CSV/XML/Excel, compacting, and a GUI application using RingQt), Microsoft Excel and Word automation, MSXML and a COM objects explorer</li><li>Two dimensions arrays (<code>com_matrix()</code>), like <code>Range.Value</code> in Microsoft Excel: write or read all the cells in one call</li><li>Read the constants (enumerations) of type libraries using <code>com_constants()</code>, like <code>adOpenStatic</code>, <code>xlBarClustered</code> or <code>wdFormatPDF</code>, and generate Ring files that define them</li><li>Can be used from many threads (RingThreads): each thread has its own COM apartment and state</li><li>Create objects on other computers (DCOM) using <code>com_createobject(cProgID, cServer)</code></li></ul>
+<h2 id="where-to-go-next">Where to go next<a class="anchor" href="#where-to-go-next">#</a></h2>
+<ul><li><a href="getting-started.html">Getting started</a>: install, and the first programs.</li><li><a href="samples.html">Samples</a>: the programs of the package.</li><li><a href="api.html">Functions and classes</a>: every com_*() function, COMObject and COMEvents.</li><li><a href="source.html">Source reference</a>: the Ring source files with their comments.</li></ul>
+<h2 id="license">License<a class="anchor" href="#license">#</a></h2>
+<p>MIT License</p>
+<div class="pager"><span></span><a class="next" href="getting-started.html"><small>Next</small>Getting started</a></div>
+<footer class="site">WinCOM - COM for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

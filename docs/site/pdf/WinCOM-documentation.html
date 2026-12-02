@@ -1,0 +1,456 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>WinCOM documentation</title>
+<base href="../"><link rel="stylesheet" href="assets/style.css"><style>
+@page { size: A4; margin: 16mm 14mm 18mm 14mm; }
+:root { --side: 0px; }
+html { scroll-padding-top: 0; font-size: 15px; }
+body { background: #fff; color: #1e2030; font-size: 15px; line-height: 1.55; }
+main { display: block !important; margin: 0 !important; padding: 0 !important; max-width: none !important; }
+article { max-width: none !important; }
+.part { break-before: page; }
+.part h1 { break-after: avoid; }
+@page cover { size: A4; margin: 0; }
+.cover { page: cover; width: 210mm; height: 296.5mm; overflow: hidden; margin: 0; padding: 0; background: #0f0a30; }
+.cover svg { display: block; width: 210mm; height: 296.5mm; }
+.doc-contents { break-before: page; }
+.doc-contents h2 { margin-top: 18px; font-size: 18px; border: 0; }
+.doc-contents ol { margin: 4px 0 0 0; padding: 0; list-style: none; columns: 2; column-gap: 24px; }
+.doc-contents li { break-inside: avoid; }
+.anchor, .copy, .copy-btn, button { display: none !important; }
+pre { white-space: pre-wrap !important; word-break: break-word; font-size: 11.5px !important; max-height: none !important; overflow: visible !important; }
+pre code { white-space: pre-wrap !important; }
+.tablewrap { overflow: visible !important; border: 1px solid #d9dcea; }
+table { width: 100% !important; max-width: 100% !important; table-layout: auto; font-size: 12.5px; }
+tr { break-inside: avoid; }
+thead { display: table-header-group; }
+th, td { word-break: normal; overflow-wrap: break-word; min-width: 0; }
+td:first-child, th:first-child { hyphens: none; }
+td code, th code, td pre { white-space: pre-wrap !important; word-break: normal; overflow-wrap: break-word; }
+.gallery { display: block !important; margin: 10px 0 !important; }
+.item { display: block !important; break-inside: auto; margin: 0 0 16px; box-shadow: none !important; overflow: visible !important; }
+.item .pic { display: block !important; text-align: center; min-height: 0 !important; padding: 12px !important; }
+.item .pic img { max-height: 170px !important; width: auto; box-shadow: 0 1px 4px rgba(0,0,0,.25) !important; }
+.item .info { padding: 10px 14px 12px; }
+.item details { display: block; margin-top: 8px; }
+.item details summary { display: none; }
+.item .pic, .item .info h3, .item .info p, .item .run { break-inside: avoid; break-after: avoid; }
+img { max-width: 100%; break-inside: avoid; }
+figure, .shot { break-inside: avoid; }
+h1, h2, h3 { break-after: avoid; }
+.callout { break-inside: avoid; }
+/* the closing Next / Where to go next section is small, so that it stays on the page of the text before it */
+article h2[id$='-next'], article h2[id$='-where-to-go-next'] { font-size: 1.15rem; margin: 22px 0 6px; padding-top: 0; }
+article h2[id$='-next']::before, article h2[id$='-where-to-go-next']::before { margin-bottom: 10px; }
+.code.keep { break-inside: avoid; }
+.code .bar { break-after: avoid; }
+p, li { orphans: 3; widows: 3; }
+.stattable th { font-size: 8.5px !important; letter-spacing: 0 !important; word-break: normal !important; overflow-wrap: normal !important; text-align: center; }
+.stattable td { font-size: 17px; text-align: center; }
+/* nothing may be wider than the page: one wide element makes the browser shrink every page of the PDF */
+pre, pre code, #p-api td code, #p-api td { overflow-wrap: anywhere !important; word-break: break-word; }
+h1, h2, h3, h4 { overflow-wrap: anywhere; word-break: break-word; }
+.apipart h1 { font-size: 22px; }
+.doc-contents li, .doc-contents a { overflow-wrap: anywhere; }
+#p-api td:last-child code { white-space: pre-wrap; }
+.apipart table { font-size: 10px; }
+.apipart table.api td:first-child, .apipart table.api th:first-child { width: 38mm; min-width: 38mm; }
+.apipart td code, .apipart th code, .apipart p code, .apipart summary code { background: none !important; border: 0 !important; padding: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
+.apipart td code { color: #2a2160; }
+.apipart tr, .apipart td, .apipart th { background: none !important; }
+.apipart .tablewrap { border: 0 !important; border-top: 1px solid #d9dcea !important; border-radius: 0 !important; box-shadow: none !important; }
+.apipart .chips { font-size: 9.5px; line-height: 1.35; }
+.apipart details.cls { margin: 0 0 6px; }
+.apipart details.cls > summary { font-size: 13px; font-weight: 700; margin: 12px 0 2px; border-top: 1px solid #d9dcea; padding-top: 6px; break-after: avoid; list-style: none; }
+.apipart h4 { margin: 8px 0 3px; font-size: 11px; break-after: avoid; }
+.apipart p { margin: 2px 0; font-size: 10.5px; }
+.cardtable td.cardname { width: 32%; font-weight: 600; }
+.cards { display: block !important; }
+.cards .card { display: block !important; margin: 2px 0; padding: 2px 0; box-shadow: none !important; border: 0 !important; background: none !important; }
+.hero .btns { display: none; }
+.pager, footer.site { display: none !important; }
+.plaincover { height: 296.5mm; box-sizing: border-box; padding: 90mm 24mm 0; color: #fff; background: linear-gradient(160deg,#0f0a30,#271a72 55%,#4a31b8); }
+.plaincover h1 { font-size: 46px; margin: 0 0 8px; color: #fff; border: 0; }
+.plaincover p { font-size: 20px; margin: 0 0 24px; color: #cfd3ff; }
+.plaincover small { font-size: 13px; color: #aab; }
+</style></head><body>
+<section class="cover"><div class="plaincover"><h1>WinCOM</h1><p>COM for Ring</p><small>Windows COM (Component Object Model) for the Ring programming language: ADO, Microsoft Access, Excel, Word, WMI and more</small></div></section>
+<section class="doc-contents"><h1>Contents</h1><h2>Start</h2><ol><li><a href="#p-index">Overview</a></li><li><a href="#p-getting-started">Getting started</a></li><li><a href="#p-samples">Samples</a></li></ol><h2>Reference</h2><ol><li><a href="#p-api">Functions and classes</a></li><li><a href="#p-errors">Error messages</a></li><li><a href="#p-source">Source reference</a></li></ol><h2>Guides</h2><ol><li><a href="#p-vb">From VBScript and Visual Basic</a></li><li><a href="#p-threads-dcom">Threads and DCOM</a></li><li><a href="#p-access">Access and limitations</a></li></ol></section>
+<main><section class="part" id="p-index"><article>
+
+<h2 id="p-index-introduction">Introduction<a class="anchor" href="#p-index-introduction">#</a></h2>
+<p>WinCOM package for the Ring programming language</p>
+<p>COM (Component Object Model) is the MS-Windows technology that lets programs use objects provided by other programs and libraries. Many Windows components and applications provide COM objects:</p>
+<ul><li><strong>ADO</strong> (<code>ADODB.Connection</code>, <code>ADODB.Recordset</code>, <code>ADODB.Command</code>, ...) and <strong>ADOX</strong> (<code>ADOX.Catalog</code>): databases like Microsoft Access, SQL Server, Excel files, ... using OLE DB providers</li><li><strong>Scripting</strong> (<code>Scripting.Dictionary</code>, <code>Scripting.FileSystemObject</code>) and <strong>WScript</strong> (<code>WScript.Shell</code>)</li><li><strong>WMI</strong> (<code>winmgmts:</code>): system information and management</li><li><strong>Microsoft Office</strong> (<code>Excel.Application</code>, <code>Word.Application</code>, <code>Outlook.Application</code>, ...)</li></ul>
+<p>This package uses COM Automation (late binding using the <code>IDispatch</code> interface, like VBScript and Visual Basic), so any COM object that supports Automation can be used from Ring:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"wincom.ring"</span>
+
+oConnection = com_createobject(<span class="s">"ADODB.Connection"</span>)
+com_invoke(oConnection, <span class="s">"Open"</span>, <span class="s">"Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Data\Shop.accdb"</span>)
+oRecordset = com_invoke(oConnection, <span class="s">"Execute"</span>, <span class="s">"SELECT Name, Price FROM Products"</span>)
+<span class="k">while</span> ! com_get(oRecordset, <span class="s">"EOF"</span>)
+	? com_get(oRecordset, <span class="s">'Fields("Name").Value'</span>) + <span class="s">" : "</span> + 
+	  com_get(oRecordset, <span class="s">'Fields("Price").Value'</span>)
+	com_invoke(oRecordset, <span class="s">"MoveNext"</span>)
+<span class="k">end</span>
+com_invoke(oConnection, <span class="s">"Close"</span>)</code></pre></div>
+<h2 id="p-index-features">Features<a class="anchor" href="#p-index-features">#</a></h2>
+<ul><li>Create COM objects using the ProgID (<code>"ADODB.Connection"</code>) or the CLSID (<code>"{...}"</code>), get objects using monikers (<code>"winmgmts:"</code>, file names) or the running instance (<code>Excel.Application</code>)</li><li>Get and set properties, call methods, with any number of arguments</li><li>Paths: <code>"Fields.Count"</code>, <code>'Fields("Name").Value'</code>, <code>"Cells(2, 3).Value"</code> (one call instead of many)</li><li>Automatic conversion between Ring values and <code>VARIANT</code> values: numbers, UTF-8 strings (including <code>char(0)</code>), lists (arrays with many dimensions), COM objects, dates, booleans, binary data</li><li>Values that don't exist in Ring: <code>com_null()</code>, <code>com_empty()</code>, <code>com_missing()</code> (optional parameters), <code>com_bool()</code>, <code>com_date()</code>, <code>com_currency()</code>, <code>com_bytes()</code>, <code>com_variant()</code></li><li>Enumerate collections (like <code>For Each</code> in Visual Basic) using <code>com_items()</code></li><li>ByRef (output) arguments using <code>com_byref()</code> and <code>com_byrefvalue()</code>, like <code>RecordsAffected</code> in <code>Connection.Execute()</code></li><li>Named arguments (like <code>Name:=Value</code> in Visual Basic) using <code>com_named()</code></li><li>COM events (connection points): run Ring code when the object raises an event, read the event arguments and change the ByRef arguments (like cancelling an ADO command or closing an Excel workbook). Errors in the event handlers are raised by the function that caused the event</li><li>COM objects are released by the Ring garbage collector, or now using <code>com_release()</code></li><li>COM errors (with the description provided by the object, like the database engine error messages) are Ring errors, so they can be caught using <code>try/catch</code></li><li>Object-Oriented Programming using the <code>COMObject</code> and <code>COMEvents</code> classes</li><li>Explore objects: <code>com_typename()</code> and <code>com_members()</code> (from the type information)</li><li>ADO and ADOX constants (<code>adOpenKeyset</code>, <code>adLockOptimistic</code>, <code>adVarWChar</code>, <code>adSchemaTables</code>, ...)</li><li>Samples that use ADO, ADOX, DAO and JRO with Microsoft Access databases (create databases and tables, insert/update/delete, parameters, editing records, transactions, schema, saved queries, events, errors, export to CSV/XML/Excel, compacting, and a GUI application using RingQt), Microsoft Excel and Word automation, MSXML and a COM objects explorer</li><li>Two dimensions arrays (<code>com_matrix()</code>), like <code>Range.Value</code> in Microsoft Excel: write or read all the cells in one call</li><li>Read the constants (enumerations) of type libraries using <code>com_constants()</code>, like <code>adOpenStatic</code>, <code>xlBarClustered</code> or <code>wdFormatPDF</code>, and generate Ring files that define them</li><li>Can be used from many threads (RingThreads): each thread has its own COM apartment and state</li><li>Create objects on other computers (DCOM) using <code>com_createobject(cProgID, cServer)</code></li></ul>
+<h2 id="p-index-where-to-go-next">Where to go next<a class="anchor" href="#p-index-where-to-go-next">#</a></h2>
+<ul><li><a href="#p-getting-started">Getting started</a>: install, and the first programs.</li><li><a href="#p-samples">Samples</a>: the programs of the package.</li><li><a href="#p-api">Functions and classes</a>: every com_*() function, COMObject and COMEvents.</li><li><a href="#p-source">Source reference</a>: the Ring source files with their comments.</li></ul>
+<h2 id="p-index-license">License<a class="anchor" href="#p-index-license">#</a></h2>
+<p>MIT License</p>
+<div class="pager"><span></span><a class="next" href="#p-getting-started"><small>Next</small>Getting started</a></div>
+<footer class="site">WinCOM - COM for Ring, made with ringdoc.</footer>
+</article></section><section class="part" id="p-getting-started"><article>
+<h1>Getting started</h1><p class="lead">Install the package and make the first COM calls.</p>
+<h2 id="p-getting-started-installation">Installation<a class="anchor" href="#p-getting-started-installation">#</a></h2>
+<p>ringpm install wincom from ringpackages</p>
+<p>The package includes <code>ring_wincom.dll</code> (64-bit) for MS-Windows. COM is available on MS-Windows only.</p>
+<p>The Microsoft Access samples need the <strong>Microsoft Access Database Engine</strong> (the ACE OLE DB provider). It's installed with Microsoft Office, or can be installed using the <em>Microsoft Access Database Engine Redistributable</em>. Ring 64-bit needs the 64-bit engine. Ring 32-bit can also use the <code>Microsoft.Jet.OLEDB.4.0</code> provider (<code>.mdb</code> files), which is part of MS-Windows.</p>
+<h2 id="p-getting-started-using-the-functions">Using the functions<a class="anchor" href="#p-getting-started-using-the-functions">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"wincom.ring"</span>
+
+oDict = com_createobject(<span class="s">"Scripting.Dictionary"</span>)
+
+com_invoke(oDict, <span class="s">"Add"</span>, <span class="s">"apple"</span>, <span class="n">5</span>)               <span class="c"># Call a method</span>
+com_set(oDict, <span class="s">'Item("orange")'</span>, <span class="n">12</span>)               <span class="c"># Set a property</span>
+? com_get(oDict, <span class="s">"Count"</span>)                          <span class="c"># 2</span>
+? com_get(oDict, <span class="s">'Item("apple")'</span>)                  <span class="c"># 5</span>
+? com_get(oDict, <span class="s">"Item"</span>, <span class="s">"orange"</span>)                 <span class="c"># 12 (Arguments after the name)</span>
+? com_invoke(oDict, <span class="s">"Keys"</span>)                        <span class="c"># ["apple", "orange"]</span></code></pre></div>
+<h2 id="p-getting-started-using-the-comobject-class">Using the COMObject class<a class="anchor" href="#p-getting-started-using-the-comobject-class">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"wincom.ring"</span>
+
+oShell = <span class="k">new</span> <span class="t">COMObject</span>(<span class="s">"WScript.Shell"</span>)
+? oShell.<span class="f">invoke</span>(<span class="s">"ExpandEnvironmentStrings"</span>, [<span class="s">"%WINDIR%"</span>])
+
+oDict = <span class="k">new</span> <span class="t">COMObject</span>(<span class="s">"Scripting.Dictionary"</span>)
+oDict {
+	invoke(<span class="s">"Add"</span>, [<span class="s">"one"</span>, <span class="n">1</span>])
+	setPropArgs(<span class="s">"Item"</span>, [<span class="s">"two"</span>], <span class="n">2</span>)
+	? getProp(<span class="s">"Count"</span>)                             <span class="c"># 2</span>
+}</code></pre></div>
+<h2 id="p-getting-started-creating-a-microsoft-access-database">Creating a Microsoft Access database<a class="anchor" href="#p-getting-started-creating-a-microsoft-access-database">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"wincom.ring"</span>
+
+cConnection = <span class="s">"Provider=Microsoft.ACE.OLEDB.12.0;Data Source="</span> + currentdir() + <span class="s">"\Shop.accdb"</span>
+
+<span class="c"># ADOX.Catalog.Create() creates the file and returns an open ADODB.Connection</span>
+oCatalog = com_createobject(<span class="s">"ADOX.Catalog"</span>)
+oConnection = com_invoke(oCatalog, <span class="s">"Create"</span>, cConnection)
+
+com_invoke(oConnection, <span class="s">"Execute"</span>, <span class="s">"CREATE TABLE Products (ID COUNTER PRIMARY KEY, Name TEXT(50), Price CURRENCY, Added DATETIME)"</span>)
+com_invoke(oConnection, <span class="s">"Execute"</span>, <span class="s">"INSERT INTO Products (Name, Price, Added) VALUES ('Product A', 10.5, #2026-01-05#)"</span>)
+
+<span class="c"># Add records using a Recordset</span>
+oRecordset = com_createobject(<span class="s">"ADODB.Recordset"</span>)
+com_invoke(oRecordset, <span class="s">"Open"</span>, <span class="s">"Products"</span>, oConnection, adOpenKeyset, adLockOptimistic, adCmdTable)
+com_invoke(oRecordset, <span class="s">"AddNew"</span>, [<span class="s">"Name"</span>, <span class="s">"Price"</span>, <span class="s">"Added"</span>], [<span class="s">"Product B"</span>, <span class="n">25</span>, com_date(<span class="s">"2026-02-01"</span>)])
+com_invoke(oRecordset, <span class="s">"Close"</span>)
+
+<span class="c"># Read all the records in one call: aColumns[nField][nRow]</span>
+oRecordset = com_invoke(oConnection, <span class="s">"Execute"</span>, <span class="s">"SELECT Name, Price, Added FROM Products"</span>)
+aRows = com_rowsfromcolumns(com_invoke(oRecordset, <span class="s">"GetRows"</span>))
+<span class="k">for</span> aRow <span class="k">in</span> aRows
+	? aRow[<span class="n">1</span>] + <span class="s">" | "</span> + aRow[<span class="n">2</span>] + <span class="s">" | "</span> + aRow[<span class="n">3</span>]
+<span class="k">next</span>
+com_invoke(oRecordset, <span class="s">"Close"</span>)
+com_invoke(oConnection, <span class="s">"Close"</span>)</code></pre></div>
+<p>Output:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>Product A | 10.50 | 2026-01-05
+Product B | 25 | 2026-02-01</code></pre></div>
+<h2 id="p-getting-started-events">Events<a class="anchor" href="#p-getting-started-events">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>oEvents = com_connectevents(oConnection)                  <span class="c"># ADODB.Connection events</span>
+com_onevent(oEvents, <span class="s">"WillExecute"</span>, <span class="s">"onWillExecute()"</span>)
+
+<span class="k">func</span> <span class="f">onWillExecute</span>
+	aArgs = com_eventargs()                                <span class="c"># [Source, CursorType, LockType, Options, adStatus, ...]</span>
+	? <span class="s">"SQL: "</span> + aArgs[<span class="n">1</span>]
+	<span class="k">if</span> substr(upper(aArgs[<span class="n">1</span>]), <span class="s">"DROP "</span>)
+		com_seteventarg(<span class="n">5</span>, adStatusCancel)                 <span class="c"># Cancel the command</span>
+	<span class="k">ok</span></code></pre></div>
+<h2 id="p-getting-started-byref-and-named-arguments">ByRef and named arguments<a class="anchor" href="#p-getting-started-byref-and-named-arguments">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>oAffected = com_byref(<span class="n">0</span>)
+com_invoke(oConnection, <span class="s">"Execute"</span>, <span class="s">"DELETE FROM Products WHERE Quantity = 0"</span>, oAffected)
+? <span class="s">"Deleted: "</span> + com_byrefvalue(oAffected)
+
+com_invoke(oRecordset, <span class="s">"Open"</span>, com_named(<span class="s">"Source"</span>, <span class="s">"Products"</span>), com_named(<span class="s">"ActiveConnection"</span>, oConnection),
+	   com_named(<span class="s">"CursorType"</span>, adOpenStatic))</code></pre></div>
+<h2 id="p-getting-started-using-parameters">Using parameters<a class="anchor" href="#p-getting-started-using-parameters">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>oCommand = com_createobject(<span class="s">"ADODB.Command"</span>)
+com_setref(oCommand, <span class="s">"ActiveConnection"</span>, oConnection)        <span class="c"># Like: Set oCommand.ActiveConnection = oConnection</span>
+com_set(oCommand, <span class="s">"CommandText"</span>, <span class="s">"SELECT Name FROM Products WHERE Price &gt;= ?"</span>)
+com_invoke(oCommand, <span class="s">"Parameters.Append"</span>,
+	com_invoke(oCommand, <span class="s">"CreateParameter"</span>, <span class="s">"pPrice"</span>, adCurrency, adParamInput, <span class="n">0</span>, <span class="n">20</span>))
+oRecordset = com_invoke(oCommand, <span class="s">"Execute"</span>)</code></pre></div>
+<div class="pager"><a href="#p-index"><small>Previous</small>Overview</a><a class="next" href="#p-samples"><small>Next</small>Samples</a></div>
+<footer class="site">WinCOM - COM for Ring, made with ringdoc.</footer>
+</article></section><section class="part" id="p-samples"><article>
+<h1>Samples</h1><p class="lead">The sample programs of the package, with a screenshot of the GUI application.</p>
+<p>The samples are in <code>ring/samples/UsingWinCOM</code>.</p>
+<div class="tablewrap"><table><thead><tr><th>Sample</th><th>Description</th></tr></thead><tbody><tr><td><code>test01_scripting_dictionary.ring</code></td><td><code>com_createobject()</code>, <code>com_invoke()</code>, <code>com_get()</code>, <code>com_set()</code>, <code>com_items()</code> using <code>Scripting.Dictionary</code></td></tr><tr><td><code>test02_filesystemobject.ring</code></td><td>Drives, folders and Unicode text files using <code>Scripting.FileSystemObject</code></td></tr><tr><td><code>test03_comobject_class.ring</code></td><td>The <code>COMObject</code> class: <code>WScript.Shell</code>, environment variables, running commands, braces, members</td></tr><tr><td><code>test04_create_access_database.ring</code></td><td>Create a Microsoft Access database (ADOX), create tables and indexes (SQL), read the structure (ADOX Catalog)</td></tr><tr><td><code>test05_insert_and_select.ring</code></td><td><code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>, <code>SELECT</code>, fields, Null values and aggregate functions</td></tr><tr><td><code>test06_parameters.ring</code></td><td><code>ADODB.Command</code> with parameters (Unicode, quotes and SQL injection are safe)</td></tr><tr><td><code>test07_recordset_editing.ring</code></td><td><code>ADODB.Recordset</code>: <code>AddNew</code>, <code>Update</code>, <code>Delete</code>, <code>Find</code>, <code>Filter</code>, <code>Sort</code></td></tr><tr><td><code>test08_getrows_and_schema.ring</code></td><td><code>GetRows()</code>, <code>com_rowsfromcolumns()</code>, <code>OpenSchema()</code> (tables and columns)</td></tr><tr><td><code>test09_transactions.ring</code></td><td><code>BeginTrans()</code>, <code>CommitTrans()</code>, <code>RollbackTrans()</code></td></tr><tr><td><code>test10_errors.ring</code></td><td>Errors from COM objects and from the database engine, <code>Connection.Errors</code></td></tr><tr><td><code>test11_export_data.ring</code></td><td>Export to CSV (<code>GetString()</code> + <code>ADODB.Stream</code>) and XML (<code>Recordset.Save()</code>), binary data</td></tr><tr><td><code>test12_access_to_excel.ring</code></td><td>Copy the data of an Access database to an Excel workbook (needs Microsoft Excel)</td></tr><tr><td><code>test13_unit_tests.ring</code></td><td>Unit tests</td></tr><tr><td><code>test14_wmi.ring</code></td><td>System information using WMI (<code>com_getobject("winmgmts:")</code>)</td></tr><tr><td><code>test15_byref_and_named_args.ring</code></td><td><code>com_byref()</code> (<code>RecordsAffected</code>) and <code>com_named()</code> (<code>Recordset.Open()</code> with named arguments)</td></tr><tr><td><code>test16_ado_events.ring</code></td><td>ADO events: log the SQL statements and cancel <code>DROP</code> statements</td></tr><tr><td><code>test17_excel_events.ring</code></td><td>Excel events: <code>SheetChange</code>, <code>NewWorkbook</code>, cancel <code>BeforeClose</code> (needs Microsoft Excel)</td></tr><tr><td><code>test18_adox_objects.ring</code></td><td>Create tables, primary and foreign keys and indexes using the ADOX objects</td></tr><tr><td><code>test19_access_queries.ring</code></td><td>Saved queries: views, parameter queries and action queries</td></tr><tr><td><code>test20_compact_database.ring</code></td><td>Compact a database using DAO (<code>.accdb</code>) or JRO (<code>.mdb</code>, Ring 32-bit)</td></tr><tr><td><code>test21_products_gui.ring</code></td><td>A GUI application (RingQt): search, add, delete and edit the records of an Access table</td></tr><tr><td><code>test22_excel_2d_arrays.ring</code></td><td>Export to Excel using <code>com_matrix()</code> (one call for all the cells), formats, a formula and a chart (needs Microsoft Excel)</td></tr><tr><td><code>test23_word_report.ring</code></td><td>A Word report (heading, paragraph and table) from an Access table, saved as <code>.docx</code> and <code>.pdf</code> (needs Microsoft Word)</td></tr><tr><td><code>test24_msxml.ring</code></td><td>XML using MSXML: create, save, load, XPath queries and parse errors</td></tr><tr><td><code>test25_com_explorer.ring</code></td><td>Print the properties, methods (with the parameter names and descriptions) and events of a COM object (<code>ring test25_com_explorer.ring ADODB.Connection</code>)</td></tr><tr><td><code>test26_generate_constants.ring</code></td><td>Read the constants of a type library using <code>com_constants()</code> and generate a Ring file (<code>ring test26_generate_constants.ring Excel.Application excelconstants.ring</code>)</td></tr><tr><td><code>test27_excel_and_csv_files.ring</code></td><td>Create and read Excel workbooks and CSV files using ADO (without Microsoft Excel), and import prices from a workbook into an Access table</td></tr><tr><td><code>test28_threads.ring</code></td><td>Using COM objects from many threads (RingThreads)</td></tr><tr><td><code>test29_wmi_events.ring</code></td><td>Asynchronous WMI events: know when processes start and stop (<code>WbemScripting.SWbemSink</code> and <code>com_processmessages()</code>)</td></tr><tr><td><code>test30_files_in_access.ring</code></td><td>Store files (binary data) in an Access table, read them using <code>Field.Value</code> and <code>GetChunk()</code>, and save them using <code>ADODB.Stream</code></td></tr><tr><td><code>test31_shell_application.ring</code></td><td>Windows Shell (<code>Shell.Application</code>): folder items, the details that Windows Explorer shows, properties and verbs</td></tr></tbody></table></div>
+<p>The Microsoft Access samples use <code>accesshelper.ring</code>. It selects the provider (<code>Microsoft.ACE.OLEDB.16.0</code>, <code>Microsoft.ACE.OLEDB.12.0</code> or <code>Microsoft.Jet.OLEDB.4.0</code>), creates the sample database and the <code>Products</code> table, and prints Recordsets as tables. The samples delete the database files at the end. The Office samples keep the files that they create (<code>products.xlsx</code>, <code>products_2d.xlsx</code>, <code>products_report.docx</code> and <code>products_report.pdf</code>), and <code>test26_generate_constants.ring</code> keeps the generated file (<code>adoconstants.ring</code>).</p>
+<p>Screen shot of <code>test21_products_gui.ring</code>:</p>
+<figure class="shot"><img src="img/wincom_shot1.png" alt="Products GUI"><figcaption>Products GUI</figcaption></figure>
+<p>Output of <code>test05_insert_and_select.ring</code> (first part):</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>All the products:
+
+ID | Name      | Category   | Price | Quantity | Added      | InStock | Notes
+---+-----------+------------+-------+----------+------------+---------+--------------
+1  | Product A | Category 1 | 10.50 | 100      | 2026-01-05 | 1       | First product
+2  | Product B | Category 1 | 25    | 0        | 2026-01-12 | 0       | (Null)
+3  | Product C | Category 2 | 7.25  | 42       | 2026-02-03 | 1       | Fragile
+4  | Product D | Category 2 | 99.99 | 5        | 2026-03-18 | 1       | (Null)
+5  | Product E | Category 3 | 3     | 250      | 2026-04-22 | 1       | Sold in packs</code></pre></div>
+<div class="pager"><a href="#p-getting-started"><small>Previous</small>Getting started</a><a class="next" href="#p-api"><small>Next</small>Functions and classes</a></div>
+<footer class="site">WinCOM - COM for Ring, made with ringdoc.</footer>
+</article></section><section class="part" id="p-api"><article>
+<h1>Functions and classes</h1><p class="lead">Every com_*() function, the COMObject and COMEvents classes, the conversion of values and the constants.</p>
+<h2 id="p-api-creating-and-getting-objects">Creating and Getting Objects<a class="anchor" href="#p-api-creating-and-getting-objects">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Function</th><th>Description</th></tr></thead><tbody><tr><td><code>com_createobject(cProgID, [cServer])</code></td><td>Create a COM object (like <code>CreateObject()</code> in Visual Basic). <code>cProgID</code> is a ProgID (<code>"ADODB.Connection"</code>) or a CLSID (<code>"{EE09B103-97E0-11CF-978F-00A02463E06F}"</code>). <code>cServer</code> is the computer name to create the object on another computer (DCOM): the class must be registered on this computer too (or use the CLSID), and it must be an out-of-process server (see <a href="#p-threads-dcom-using-com-objects-on-other-computers-dcom">Using COM Objects on Other Computers</a>)</td></tr><tr><td><code>com_getobject(cName)</code></td><td>Get an object using a moniker (like <code>GetObject()</code>): <code>"winmgmts:"</code>, <code>"winmgmts:root\cimv2"</code>, a file name (<code>"C:\Data\Book.xlsx"</code>), ...</td></tr><tr><td><code>com_getactiveobject(cProgID)</code></td><td>Get the running instance of an application (for example <code>"Excel.Application"</code>)</td></tr><tr><td><code>com_progidexists(cProgID)</code></td><td>Return <code>1</code> if the ProgID (or the CLSID) is registered</td></tr><tr><td><code>com_init()</code></td><td>Initialize COM in the current thread (Single-Threaded Apartment); called automatically by the other functions; return <code>1</code> on success</td></tr></tbody></table></div>
+<h2 id="p-api-properties-and-methods">Properties and Methods<a class="anchor" href="#p-api-properties-and-methods">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Function</th><th>Description</th></tr></thead><tbody><tr><td><code>com_get(oObject, cPath, [Arguments...])</code></td><td>Get a property value (or call a method that returns a value)</td></tr><tr><td><code>com_set(oObject, cPath, [Arguments...], vValue)</code></td><td>Set a property value. If the value is a COM object and the property doesn't support it, <code>com_setref()</code> is used</td></tr><tr><td><code>com_setref(oObject, cPath, [Arguments...], oValue)</code></td><td>Set a property to a COM object (like <code>Set oObject.Property = oValue</code> in Visual Basic)</td></tr><tr><td><code>com_invoke(oObject, cPath, [Arguments...])</code></td><td>Call a method; return the result (or <code>""</code>)</td></tr><tr><td><code>com_dispatch(oObject, cPath, nMode, aArguments)</code></td><td>Like the functions above, but the arguments are a Ring list. <code>nMode</code> is <code>COM_GET</code>, <code>COM_INVOKE</code>, <code>COM_SET</code> or <code>COM_SETREF</code> (for <code>COM_SET</code> the value is the last item)</td></tr><tr><td><code>com_items(oObject)</code></td><td>Return a list of the items of a collection (using <code>_NewEnum</code>, like <code>For Each</code> in Visual Basic)</td></tr></tbody></table></div>
+<p><code>cPath</code> is a member name, or a path of members separated by dots. Each member can have arguments (numbers, or strings between <code>"</code> or <code>'</code>; write a quote two times inside a string):</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>com_get(oRecordset, <span class="s">"Fields.Count"</span>)
+com_get(oRecordset, <span class="s">'Fields("Name").Value'</span>)
+com_get(oRecordset, <span class="s">"Fields(0).Name"</span>)
+com_set(oSheet, <span class="s">"Cells(2, 3).Value"</span>, <span class="n">100</span>)
+com_get(oFSO, <span class="s">'GetFolder("C:\Windows").Files.Count'</span>)
+com_get(oDict, <span class="s">"Item('it''s')"</span>)</code></pre></div>
+<p>The arguments after <code>cPath</code> are added after the arguments written in the last member: <code>com_get(oDict, "Item", cKey)</code> is the same as <code>com_get(oDict, 'Item("key")')</code>. The empty name is the default member (<code>DISPID_VALUE</code>). Member names are not case sensitive.</p>
+<h2 id="p-api-byref-and-named-arguments">ByRef and Named Arguments<a class="anchor" href="#p-api-byref-and-named-arguments">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Function</th><th>Description</th></tr></thead><tbody><tr><td><code>com_byref(vValue)</code></td><td>Create an argument passed by reference (<code>VT_BYREF</code>). The member can change the value</td></tr><tr><td><code>com_byrefvalue(oByRef)</code></td><td>Return the current value of the argument (after calling the member)</td></tr><tr><td><code>com_named(cName, vValue)</code></td><td>Create a named argument. Named arguments come after the other arguments, can be in any order, and can't be used with <code>com_set()</code>/<code>com_setref()</code> or inside lists</td></tr></tbody></table></div>
+<h2 id="p-api-events">Events<a class="anchor" href="#p-api-events">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Function</th><th>Description</th></tr></thead><tbody><tr><td><code>com_connectevents(oObject, [cInterface])</code></td><td>Connect to the events of the object; return the events object (C pointer). <code>cInterface</code> is the name of the events interface (like <code>"ConnectionEvents"</code>, <code>"WorkbookEvents"</code>) or its IID (<code>"{...}"</code>). Without it the default events interface is used</td></tr><tr><td><code>com_onevent(oEvents, cEvent, cCode)</code></td><td>Run the Ring code <code>cCode</code> when the event happens. <code>cEvent</code> is the event name (not case sensitive) or <code>"*"</code> for all the events. <code>""</code> code removes the handler</td></tr><tr><td><code>com_eventnames(oEvents)</code></td><td>Return the names of the events</td></tr><tr><td><code>com_disconnectevents(oEvents)</code></td><td>Stop receiving the events (also done by the Ring garbage collector and <code>com_release()</code>)</td></tr><tr><td><code>com_eventname()</code></td><td>In the handler: the name of the current event</td></tr><tr><td><code>com_eventargs()</code></td><td>In the handler: the list of the event arguments</td></tr><tr><td><code>com_seteventarg(nIndex, vValue)</code></td><td>In the handler: change a ByRef argument (<code>nIndex</code> starts from 1), like <code>adStatus</code> in ADO events or <code>Cancel</code> in Excel events</td></tr><tr><td><code>com_seteventresult(vValue)</code></td><td>In the handler: the return value of the event (few events use it)</td></tr><tr><td><code>com_processmessages([nMilliseconds])</code></td><td>Process the Windows messages (like <code>DoEvents</code> in Visual Basic), and wait <code>nMilliseconds</code> (default: <code>0</code>). Return the number of processed messages</td></tr></tbody></table></div>
+<p>Events from in-process objects (like ADO) happen while we call their methods. Events from other programs (like Excel) happen while we call their methods, while <code>com_processmessages()</code> runs, or in the event loop of a GUI library (like RingQt). The handler runs inside <code>try/catch</code>: if it raises an error, the error is raised again by the <code>com_*()</code> function that was running when the event happened (<code>Error, WinCOM: Event &lt;Name&gt; : &lt;Error&gt;</code>). This is usually the function that caused the event, but events from other programs can also arrive while any <code>com_*()</code> function waits for another program. If the event didn't happen during a <code>com_*()</code> function (for example in the event loop of RingQt), the error is printed and the program continues.</p>
+<h2 id="p-api-objects">Objects<a class="anchor" href="#p-api-objects">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Function</th><th>Description</th></tr></thead><tbody><tr><td><code>com_isobject(vValue)</code></td><td>Return <code>1</code> if the value is a COM object (not released)</td></tr><tr><td><code>com_release(oObject)</code></td><td>Release the COM object now (or the value created by <code>com_variant()</code>, <code>com_byref()</code>, <code>com_named()</code>, <code>com_connectevents()</code>). All the copies of the variable can't be used after that. The Ring garbage collector releases the objects automatically</td></tr><tr><td><code>com_typename(oObject)</code></td><td>Return the interface name (like <code>_Connection</code>, <code>_Recordset</code>, <code>IDictionary</code>), or <code>""</code></td></tr><tr><td><code>com_members(oObject)</code></td><td>Return a list of the members: <code>[cName, cKind, nParameters, cDescription, aParameterNames]</code>, <code>cKind</code> is <code>"method"</code>, <code>"get"</code>, <code>"put"</code>, <code>"putref"</code> or <code>"property"</code>. The description is <code>""</code> if the type library doesn't have it</td></tr><tr><td><code>com_issame(oObject1, oObject2)</code></td><td>Return <code>1</code> if the two values are the same COM object (COM identity)</td></tr><tr><td><code>com_constants(vSource)</code></td><td>Return the constants of a type library: <code>[cEnumeration, cName, vValue]</code>. <code>vSource</code> is a COM object (its type library) or a type library file name (like <code>"msado15.dll"</code>)</td></tr><tr><td><code>com_refcount(oObject)</code></td><td>Return the reference count of the COM object (used by the unit tests)</td></tr></tbody></table></div>
+<h2 id="p-api-values">Values<a class="anchor" href="#p-api-values">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Function</th><th>Description</th></tr></thead><tbody><tr><td><code>com_null()</code></td><td>Null (for example to store Null in a database field)</td></tr><tr><td><code>com_empty()</code></td><td>Empty</td></tr><tr><td><code>com_missing()</code></td><td>Missing optional parameter: skip a parameter and pass the next one, like <code>oRecordset.GetRows(adGetRowsRest, , aFields)</code></td></tr><tr><td><code>com_bool(lValue)</code></td><td>Boolean (<code>0</code> is False, other numbers are True)</td></tr><tr><td><code>com_date(cDate)</code></td><td>Date: <code>"YYYY-MM-DD"</code>, <code>"YYYY-MM-DD HH:MM"</code>, <code>"YYYY-MM-DD HH:MM:SS"</code> or <code>"YYYY-MM-DDTHH:MM:SS"</code>. Other formats are converted by COM (using the regional settings)</td></tr><tr><td><code>com_currency(nValue)</code></td><td>Currency (four digits after the decimal point)</td></tr><tr><td><code>com_double(nValue)</code></td><td>Double (numbers without fractions are passed as Long by default)</td></tr><tr><td><code>com_bytes(cData)</code></td><td>Binary data (byte array) from a Ring string</td></tr><tr><td><code>com_variant(nVarType, vValue)</code></td><td>Convert the value to the <code>VARIANT</code> type <code>nVarType</code> (<code>VT_I2</code>, <code>VT_I4</code>, <code>VT_R4</code>, <code>VT_R8</code>, <code>VT_CY</code>, <code>VT_DATE</code>, <code>VT_BSTR</code>, <code>VT_BOOL</code>, <code>VT_DECIMAL</code>, ...). Strings are converted using the invariant locale (the decimal separator is <code>.</code>). For <code>VT_ERROR</code> the value is a 32-bit error code, signed or unsigned (like <code>com_lasthresult()</code>). For typed arrays use <code>VT_ARRAY + nType</code> with a list: <code>com_variant(VT_ARRAY + VT_BSTR, ["a", "b"])</code> (each item is converted to the type)</td></tr><tr><td><code>com_lasttype()</code></td><td>Return the <code>VARIANT</code> type of the last value returned by <code>com_get()</code>, <code>com_invoke()</code> or <code>com_dispatch()</code></td></tr><tr><td><code>com_wasnull()</code></td><td>Return <code>1</code> if the last value was Null</td></tr><tr><td><code>com_lasthresult()</code></td><td>Return the <code>HRESULT</code> code of the last call (<code>0</code> is <code>S_OK</code>), as an unsigned number (<code>upper(hex(com_lasthresult()))</code> gives <code>"80040E14"</code>)</td></tr><tr><td><code>com_matrix(aRows)</code></td><td>Two dimensions array from a list of rows (<code>[[1, 2], [3, 4]]</code>), like <code>Range.Value</code> in Microsoft Excel (<code>aRows[nRow][nColumn]</code>). Short rows are completed using Empty values. Arrays returned by COM objects with two dimensions are lists of rows too</td></tr><tr><td><code>com_rowsfromcolumns(aColumns)</code></td><td>Convert the output of <code>Recordset.GetRows()</code> (<code>aColumns[nField][nRow]</code>) to a list of records (<code>aRows[nRow][nField]</code>)</td></tr><tr><td><code>com_version()</code></td><td>Return the package version (<code>"1.0.0"</code>)</td></tr></tbody></table></div>
+<h2 id="p-api-type-conversion">Type Conversion<a class="anchor" href="#p-api-type-conversion">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Ring</th><th>COM (<code>VARIANT</code>)</th></tr></thead><tbody><tr><td>Number</td><td><code>VT_I4</code> for numbers without fractions in the range of Long, else <code>VT_R8</code></td></tr><tr><td>String (UTF-8)</td><td><code>VT_BSTR</code> (UTF-16). Strings that are not valid UTF-8 are read in the ANSI code page</td></tr><tr><td>List</td><td><code>SAFEARRAY</code> of <code>VARIANT</code> (nested lists become arrays inside arrays)</td></tr><tr><td>COM object</td><td><code>VT_DISPATCH</code></td></tr><tr><td><code>com_null()</code>, <code>com_bool()</code>, <code>com_date()</code>, ...</td><td>The <code>VARIANT</code> created by the function</td></tr></tbody></table></div>
+<div class="tablewrap"><table><thead><tr><th>COM (<code>VARIANT</code>)</th><th>Ring</th></tr></thead><tbody><tr><td>All the number types, <code>VT_CY</code>, <code>VT_DECIMAL</code></td><td>Number</td></tr><tr><td><code>VT_BOOL</code></td><td><code>1</code> or <code>0</code></td></tr><tr><td><code>VT_BSTR</code></td><td>String (UTF-8)</td></tr><tr><td><code>VT_DATE</code></td><td>String: <code>"YYYY-MM-DD"</code> (time is 00:00:00) or <code>"YYYY-MM-DD HH:MM:SS"</code></td></tr><tr><td><code>VT_NULL</code>, <code>VT_EMPTY</code></td><td><code>""</code> (use <code>com_wasnull()</code> or <code>com_lasttype()</code>)</td></tr><tr><td><code>VT_DISPATCH</code></td><td>COM object (C pointer, type <code>COMObject</code>), <code>""</code> for Nothing</td></tr><tr><td><code>VT_UNKNOWN</code></td><td>COM object if it supports <code>IDispatch</code>, else C pointer (type <code>COMUnknown</code>) that can be passed to methods</td></tr><tr><td>Byte array (<code>VT_ARRAY + VT_UI1</code>)</td><td>String (binary data)</td></tr><tr><td>Other arrays</td><td>List (arrays with many dimensions become nested lists: <code>aList[nDim1][nDim2]</code>)</td></tr><tr><td><code>VT_ERROR</code></td><td>Number (the error code)</td></tr></tbody></table></div>
+<h2 id="p-api-the-comobject-class">The COMObject Class<a class="anchor" href="#p-api-the-comobject-class">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>new COMObject(vValue)</code></td><td>Create the object: <code>vValue</code> is a ProgID, a CLSID or a COM object (C pointer)</td></tr><tr><td><code>getProp(cPath)</code></td><td>Get a property value</td></tr><tr><td><code>getPropArgs(cPath, aArgs)</code></td><td>Get a property that has arguments</td></tr><tr><td><code>setProp(cPath, vValue)</code></td><td>Set a property value</td></tr><tr><td><code>setPropArgs(cPath, aArgs, vValue)</code></td><td>Set a property that has arguments</td></tr><tr><td><code>setPropRef(cPath, oValue)</code></td><td>Set a property to a COM object</td></tr><tr><td><code>invoke(cMethod, aArgs)</code></td><td>Call a method (<code>aArgs</code> is a list)</td></tr><tr><td><code>items()</code></td><td>The items of a collection</td></tr><tr><td><code>typeName()</code>, <code>members()</code></td><td>Like <code>com_typename()</code> and <code>com_members()</code></td></tr><tr><td><code>events()</code></td><td>Return a <code>COMEvents</code> object for the default events interface</td></tr><tr><td><code>isSame(oOther)</code></td><td>Like <code>com_issame()</code></td></tr><tr><td><code>pointer()</code></td><td>The COM object (C pointer) used by the <code>com_*()</code> functions</td></tr><tr><td><code>isValid()</code></td><td>Return <code>1</code> if the object can be used</td></tr><tr><td><code>release()</code></td><td>Release the COM object now</td></tr></tbody></table></div>
+<p>The methods return COM objects as <code>COMObject</code> objects, and the arguments can be <code>COMObject</code> objects, <code>com_byref()</code> and <code>com_named()</code> values. The setters return <code>self</code>.</p>
+<h2 id="p-api-the-comevents-class">The COMEvents Class<a class="anchor" href="#p-api-the-comevents-class">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>new COMEvents(vValue)</code></td><td>Connect to the events: <code>vValue</code> is a COM object (C pointer or <code>COMObject</code>), or <code>[oObject, cInterface]</code></td></tr><tr><td><code>onEvent(cEvent, cCode)</code></td><td>Like <code>com_onevent()</code>, returns <code>self</code></td></tr><tr><td><code>names()</code></td><td>The names of the events</td></tr><tr><td><code>disconnect()</code></td><td>Stop receiving the events</td></tr><tr><td><code>pointer()</code></td><td>The events object (C pointer) used by the <code>com_*()</code> functions</td></tr></tbody></table></div>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>oEvents = <span class="k">new</span> <span class="t">COMEvents</span>([oWorkbook, <span class="s">"WorkbookEvents"</span>])
+oEvents.<span class="f">onEvent</span>(<span class="s">"BeforeClose"</span>, <span class="s">"? 'Closing'"</span>)</code></pre></div>
+<h2 id="p-api-constants">Constants<a class="anchor" href="#p-api-constants">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Constants</th><th>Description</th></tr></thead><tbody><tr><td><code>COM_GET</code>, <code>COM_INVOKE</code>, <code>COM_SET</code>, <code>COM_SETREF</code></td><td>Modes of <code>com_dispatch()</code></td></tr><tr><td><code>VT_EMPTY</code>, <code>VT_NULL</code>, <code>VT_I2</code>, <code>VT_I4</code>, <code>VT_R4</code>, <code>VT_R8</code>, <code>VT_CY</code>, <code>VT_DATE</code>, <code>VT_BSTR</code>, <code>VT_DISPATCH</code>, <code>VT_ERROR</code>, <code>VT_BOOL</code>, <code>VT_VARIANT</code>, <code>VT_UNKNOWN</code>, <code>VT_DECIMAL</code>, <code>VT_I1</code>, <code>VT_UI1</code>, <code>VT_UI2</code>, <code>VT_UI4</code>, <code>VT_I8</code>, <code>VT_UI8</code>, <code>VT_INT</code>, <code>VT_UINT</code>, <code>VT_ARRAY</code></td><td><code>VARIANT</code> types</td></tr><tr><td><code>adOpenForwardOnly</code>, <code>adOpenKeyset</code>, <code>adOpenDynamic</code>, <code>adOpenStatic</code></td><td>ADO cursor types</td></tr><tr><td><code>adLockReadOnly</code>, <code>adLockPessimistic</code>, <code>adLockOptimistic</code>, <code>adLockBatchOptimistic</code></td><td>ADO lock types</td></tr><tr><td><code>adUseServer</code>, <code>adUseClient</code></td><td>ADO cursor location</td></tr><tr><td><code>adCmdText</code>, <code>adCmdTable</code>, <code>adCmdStoredProc</code>, <code>adCmdUnknown</code>, <code>adCmdTableDirect</code>, <code>adExecuteNoRecords</code></td><td>ADO command types and options</td></tr><tr><td><code>adInteger</code>, <code>adDouble</code>, <code>adCurrency</code>, <code>adDate</code>, <code>adBoolean</code>, <code>adVarWChar</code>, <code>adLongVarWChar</code>, <code>adLongVarBinary</code>, ...</td><td>ADO data types</td></tr><tr><td><code>adParamInput</code>, <code>adParamOutput</code>, <code>adParamInputOutput</code>, <code>adParamReturnValue</code></td><td>ADO parameter directions</td></tr><tr><td><code>adStateClosed</code>, <code>adStateOpen</code>, ...</td><td>ADO object states</td></tr><tr><td><code>adStatusOK</code>, <code>adStatusErrorsOccurred</code>, <code>adStatusCantDeny</code>, <code>adStatusCancel</code>, <code>adStatusUnwantedEvent</code></td><td>ADO events status (<code>adStatus</code> argument)</td></tr><tr><td><code>adSchemaTables</code>, <code>adSchemaColumns</code>, <code>adSchemaIndexes</code>, <code>adSchemaPrimaryKeys</code></td><td><code>Connection.OpenSchema()</code></td></tr><tr><td><code>adAffectCurrent</code>, <code>adSearchForward</code>, <code>adGetRowsRest</code>, <code>adPersistXML</code>, <code>adSaveCreateOverWrite</code>, <code>adTypeBinary</code>, <code>adTypeText</code>, ...</td><td>Other ADO constants</td></tr><tr><td><code>adKeyPrimary</code>, <code>adKeyForeign</code>, <code>adKeyUnique</code>, <code>adColNullable</code></td><td>ADOX constants</td></tr></tbody></table></div>
+<p>See <code>globals.ring</code> for the full list.</p>
+<div class="pager"><a href="#p-samples"><small>Previous</small>Samples</a><a class="next" href="#p-errors"><small>Next</small>Error messages</a></div>
+<footer class="site">WinCOM - COM for Ring, made with ringdoc.</footer>
+</article></section><section class="part" id="p-errors"><article>
+<h1>Error messages</h1><p class="lead">The errors that WinCOM raises and when.</p>
+<p>COM errors are raised as Ring errors (they can be caught using <code>try/catch</code>):</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>Error, WinCOM: &lt;Member&gt; : &lt;Source&gt; : &lt;Description&gt; (&lt;HRESULT&gt;)</code></pre></div>
+<p>For example:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>Error, WinCOM: Execute : Microsoft Access Database Engine : The Microsoft Access database engine cannot find the input table or query 'NoSuchTable'. Make sure it exists and that its name is spelled correctly (0x80040E37)
+Error, WinCOM: NoSuchProperty : Unknown name (0x80020006)
+Error, WinCOM: NoSuch.Object : Invalid class string (0x800401F3)</code></pre></div>
+<div class="tablewrap"><table><thead><tr><th>Error</th><th>When</th></tr></thead><tbody><tr><td><code>Error, WinCOM: The first parameter must be a COM object</code></td><td>The object is not a COM object, or it was released</td></tr><tr><td><code>Error, WinCOM: Bad member name or path: ...</code></td><td>The path is not valid (for example a missing <code>)</code> or quote)</td></tr><tr><td><code>Error, WinCOM: &lt;Member&gt; : The value is not a COM object (path: ...)</code></td><td>A member in the middle of the path doesn't return an object</td></tr><tr><td><code>Error, WinCOM: Ring objects can't be passed to COM (...)</code></td><td>A Ring object was passed to a <code>com_*()</code> function (pass <code>oObject.pointer()</code>, or use the <code>COMObject</code> methods)</td></tr><tr><td><code>Error, WinCOM: Event &lt;Name&gt; : &lt;Error&gt;</code></td><td>An error in an event handler (raised by the function that caused the event)</td></tr><tr><td><code>Error, WinCOM: The value is missing</code></td><td><code>com_set()</code>, <code>com_setref()</code> or <code>com_dispatch()</code> (<code>COM_SET</code>, <code>COM_SETREF</code>) without the value after the path</td></tr><tr><td><code>Error, WinCOM: Named arguments (com_named()) must be after the other arguments</code></td><td>A named argument is before a positional argument</td></tr><tr><td><code>Error, WinCOM: There is no active event (...)</code></td><td><code>com_eventargs()</code>, <code>com_eventname()</code>, <code>com_seteventarg()</code> or <code>com_seteventresult()</code> is used outside an event handler</td></tr><tr><td><code>Error, WinCOM: The COM technology is available on MS-Windows only</code></td><td><code>load "wincom.ring"</code> on another platform</td></tr></tbody></table></div>
+<div class="pager"><a href="#p-api"><small>Previous</small>Functions and classes</a><a class="next" href="#p-source"><small>Next</small>Source reference</a></div>
+<footer class="site">WinCOM - COM for Ring, made with ringdoc.</footer>
+</article></section><section class="part" id="p-source"><article>
+<h1>Source reference</h1><p class="lead">The Ring files of the package, made from their comments with the reference directive.</p>
+<p>The <code>com_*()</code> functions that are written in C (<code>ring_wincom.c</code>) are described in <a href="#p-api">Functions and classes</a>. The Ring files are:</p>
+<h2 id="p-source-names">Names<a class="anchor" href="#p-source-names">#</a></h2>
+<p class="refindex"><a href="#p-source-fn-com_bool"><code>com_bool</code></a> &middot; <a href="#p-source-fn-com_bytes"><code>com_bytes</code></a> &middot; <a href="#p-source-fn-com_currency"><code>com_currency</code></a> &middot; <a href="#p-source-fn-com_date"><code>com_date</code></a> &middot; <a href="#p-source-fn-com_double"><code>com_double</code></a> &middot; <a href="#p-source-fn-com_empty"><code>com_empty</code></a> &middot; <a href="#p-source-fn-com_missing"><code>com_missing</code></a> &middot; <a href="#p-source-fn-com_null"><code>com_null</code></a> &middot; <a href="#p-source-fn-com_rowsfromcolumns"><code>com_rowsfromcolumns</code></a> &middot; <a href="#p-source-fn-com_version"><code>com_version</code></a> &middot; <a href="#p-source-fn-com_wasnull"><code>com_wasnull</code></a> &middot; <a href="#p-source-class-COMEvents"><code>COMEvents</code></a> &middot; <a href="#p-source-class-COMObject"><code>COMObject</code></a></p>
+<h2 id="p-source-functionsring">functions.ring<a class="anchor" href="#p-source-functionsring">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Function</th><th>Description</th></tr></thead><tbody><tr id="p-source-fn-com_version"><td><code>com_version()</code></td><td>The library version</td></tr><tr id="p-source-fn-com_null"><td><code>com_null()</code></td><td>Null (Like Null in Visual Basic, for example to store Null in a database field)</td></tr><tr id="p-source-fn-com_empty"><td><code>com_empty()</code></td><td>Empty (Like Empty in Visual Basic)</td></tr><tr id="p-source-fn-com_missing"><td><code>com_missing()</code></td><td>Missing optional parameter (Skip a parameter and pass the next one)</td></tr><tr id="p-source-fn-com_bool"><td><code>com_bool(lValue)</code></td><td>Boolean (True/False), lValue is a number (0 = False, other values = True)</td></tr><tr id="p-source-fn-com_date"><td><code>com_date(cDate)</code></td><td>Date, cDate is a string: "YYYY-MM-DD" or "YYYY-MM-DD HH:MM:SS"</td></tr><tr id="p-source-fn-com_currency"><td><code>com_currency(nValue)</code></td><td>Currency (Four digits after the decimal point)</td></tr><tr id="p-source-fn-com_double"><td><code>com_double(nValue)</code></td><td>Double (Numbers without fractions are passed as Long (VT_I4) by default)</td></tr><tr id="p-source-fn-com_bytes"><td><code>com_bytes(cData)</code></td><td>Binary data (Byte array), cData is a Ring string</td></tr><tr id="p-source-fn-com_wasnull"><td><code>com_wasnull()</code></td><td>Returns 1 if the last value was Null (Null is returned as "")</td></tr><tr id="p-source-fn-com_rowsfromcolumns"><td><code>com_rowsfromcolumns(aColumns)</code></td><td>Convert ADO Recordset.GetRows() output (aData[nField][nRow]) to a list of rows (aRows[nRow][nField])</td></tr></tbody></table></div>
+<h2 id="p-source-comobjectring">comobject.ring<a class="anchor" href="#p-source-comobjectring">#</a></h2>
+<h3 id="p-source-class-COMObject"><code>COMObject</code></h3><div class="tablewrap"><table><thead><tr><th>Attribute</th><th>Value</th><th>Description</th></tr></thead><tbody><tr><td><code>pObject</code></td><td><code>NULL</code></td><td></td></tr></tbody></table></div><div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr id="p-source-m-COMObject-init"><td><code>init(vValue)</code></td><td>vValue is a ProgID ("ADODB.Connection"), a CLSID ("{...}") or a COM object (C pointer)</td></tr><tr id="p-source-m-COMObject-getProp"><td><code>getProp(cPath)</code></td><td>Get a property value, cPath can be "Name", "Fields.Count", 'Fields("Name").Value', ...</td></tr><tr id="p-source-m-COMObject-getPropArgs"><td><code>getPropArgs(cPath, aArgs)</code></td><td>Get a property that has arguments, like Item(nIndex) or Cells(nRow, nColumn)</td></tr><tr id="p-source-m-COMObject-setProp"><td><code>setProp(cPath, vValue)</code></td><td>Set a property value</td></tr><tr id="p-source-m-COMObject-setPropArgs"><td><code>setPropArgs(cPath, aArgs, vValue)</code></td><td>Set a property that has arguments, like Item(cKey)</td></tr><tr id="p-source-m-COMObject-setPropRef"><td><code>setPropRef(cPath, oValue)</code></td><td>Set a property to a COM object (Like Set x.Property = Object in Visual Basic)</td></tr><tr id="p-source-m-COMObject-invoke"><td><code>invoke(cMethod, aArgs)</code></td><td>Call a method, aArgs is a list of arguments</td></tr><tr id="p-source-m-COMObject-items"><td><code>items()</code></td><td>The items of a collection (Like For Each in Visual Basic)</td></tr><tr id="p-source-m-COMObject-typeName"><td><code>typeName()</code></td><td>The interface name (like _Connection) and the list of members [cName, cKind, nParameters]</td></tr><tr id="p-source-m-COMObject-members"><td><code>members()</code></td><td></td></tr><tr id="p-source-m-COMObject-events"><td><code>events()</code></td><td>Receive the events of the object (The default events interface), returns a COMEvents object</td></tr><tr id="p-source-m-COMObject-isSame"><td><code>isSame(oOther)</code></td><td>Returns 1 if oOther is the same COM object (COMObject or C pointer)</td></tr><tr id="p-source-m-COMObject-pointer"><td><code>pointer()</code></td><td>The COM object (C pointer), used by the com_*() functions</td></tr><tr id="p-source-m-COMObject-isValid"><td><code>isValid()</code></td><td>Returns 1 if the object can be used (created and not released)</td></tr><tr id="p-source-m-COMObject-release"><td><code>release()</code></td><td>Release the COM object now (The Ring garbage collector does that when the object is deleted)</td></tr></tbody></table></div>
+<h2 id="p-source-comeventsring">comevents.ring<a class="anchor" href="#p-source-comeventsring">#</a></h2>
+<h3 id="p-source-class-COMEvents"><code>COMEvents</code></h3><div class="tablewrap"><table><thead><tr><th>Attribute</th><th>Value</th><th>Description</th></tr></thead><tbody><tr><td><code>pEvents</code></td><td><code>NULL</code></td><td></td></tr></tbody></table></div><div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr id="p-source-m-COMEvents-init"><td><code>init(vValue)</code></td><td>vValue is a COM object (C pointer or COMObject), or a list: [oObject, cInterface] cInterface is the name of the events interface (like "ConnectionEvents") or its IID ("{...}")</td></tr><tr id="p-source-m-COMEvents-onEvent"><td><code>onEvent(cEvent, cCode)</code></td><td>Run the Ring code when the event happens ("*" for all the events, "" code removes the handler)</td></tr><tr id="p-source-m-COMEvents-names"><td><code>names()</code></td><td>The names of the events</td></tr><tr id="p-source-m-COMEvents-disconnect"><td><code>disconnect()</code></td><td>Stop receiving the events</td></tr><tr id="p-source-m-COMEvents-pointer"><td><code>pointer()</code></td><td>The events object (C pointer), used by the com_*() functions</td></tr></tbody></table></div>
+<h2 id="p-source-globalsring">globals.ring<a class="anchor" href="#p-source-globalsring">#</a></h2>
+<p>The constants of ADO and ADOX (<code>adOpenKeyset</code>, <code>adLockOptimistic</code>, <code>adVarWChar</code>, <code>adSchemaTables</code>, ...) are defined in <code>globals.ring</code>.</p>
+<details open class="src"><summary>extensions/wincom/globals.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>extensions/wincom/globals.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	WinCOM - Global Constants
+*/</span>
+
+WINCOM_VERSION = <span class="s">"1.0.0"</span>
+
+<span class="c"># Modes used by com_dispatch()</span>
+COM_GET    = <span class="n">1</span>
+COM_INVOKE = <span class="n">2</span>
+COM_SET    = <span class="n">3</span>
+COM_SETREF = <span class="n">4</span>
+
+<span class="c"># VARIANT types (used by com_variant() and returned by com_lasttype())</span>
+VT_EMPTY    = <span class="n">0</span>
+VT_NULL     = <span class="n">1</span>
+VT_I2       = <span class="n">2</span>
+VT_I4       = <span class="n">3</span>
+VT_R4       = <span class="n">4</span>
+VT_R8       = <span class="n">5</span>
+VT_CY       = <span class="n">6</span>
+VT_DATE     = <span class="n">7</span>
+VT_BSTR     = <span class="n">8</span>
+VT_DISPATCH = <span class="n">9</span>
+VT_ERROR    = <span class="n">10</span>
+VT_BOOL     = <span class="n">11</span>
+VT_VARIANT  = <span class="n">12</span>
+VT_UNKNOWN  = <span class="n">13</span>
+VT_DECIMAL  = <span class="n">14</span>
+VT_I1       = <span class="n">16</span>
+VT_UI1      = <span class="n">17</span>
+VT_UI2      = <span class="n">18</span>
+VT_UI4      = <span class="n">19</span>
+VT_I8       = <span class="n">20</span>
+VT_UI8      = <span class="n">21</span>
+VT_INT      = <span class="n">22</span>
+VT_UINT     = <span class="n">23</span>
+VT_ARRAY    = <span class="n">8192</span>
+
+<span class="c"># ADO Constants (ADODB)</span>
+
+<span class="c"># CursorTypeEnum</span>
+adOpenForwardOnly = <span class="n">0</span>
+adOpenKeyset      = <span class="n">1</span>
+adOpenDynamic     = <span class="n">2</span>
+adOpenStatic      = <span class="n">3</span>
+
+<span class="c"># LockTypeEnum</span>
+adLockReadOnly        = <span class="n">1</span>
+adLockPessimistic     = <span class="n">2</span>
+adLockOptimistic      = <span class="n">3</span>
+adLockBatchOptimistic = <span class="n">4</span>
+
+<span class="c"># CursorLocationEnum</span>
+adUseServer = <span class="n">2</span>
+adUseClient = <span class="n">3</span>
+
+<span class="c"># CommandTypeEnum and ExecuteOptionEnum</span>
+adCmdText          = <span class="n">1</span>
+adCmdTable         = <span class="n">2</span>
+adCmdStoredProc    = <span class="n">4</span>
+adCmdUnknown       = <span class="n">8</span>
+adCmdTableDirect   = <span class="n">512</span>
+adExecuteNoRecords = <span class="n">128</span>
+
+<span class="c"># DataTypeEnum</span>
+adSmallInt       = <span class="n">2</span>
+adInteger        = <span class="n">3</span>
+adSingle         = <span class="n">4</span>
+adDouble         = <span class="n">5</span>
+adCurrency       = <span class="n">6</span>
+adDate           = <span class="n">7</span>
+adBSTR           = <span class="n">8</span>
+adBoolean        = <span class="n">11</span>
+adVariant        = <span class="n">12</span>
+adDecimal        = <span class="n">14</span>
+adTinyInt        = <span class="n">16</span>
+adUnsignedTinyInt = <span class="n">17</span>
+adBigInt         = <span class="n">20</span>
+adGUID           = <span class="n">72</span>
+adBinary         = <span class="n">128</span>
+adChar           = <span class="n">129</span>
+adWChar          = <span class="n">130</span>
+adNumeric        = <span class="n">131</span>
+adDBDate         = <span class="n">133</span>
+adDBTime         = <span class="n">134</span>
+adDBTimeStamp    = <span class="n">135</span>
+adVarChar        = <span class="n">200</span>
+adLongVarChar    = <span class="n">201</span>
+adVarWChar       = <span class="n">202</span>
+adLongVarWChar   = <span class="n">203</span>
+adVarBinary      = <span class="n">204</span>
+adLongVarBinary  = <span class="n">205</span>
+
+<span class="c"># ParameterDirectionEnum</span>
+adParamInput       = <span class="n">1</span>
+adParamOutput      = <span class="n">2</span>
+adParamInputOutput = <span class="n">3</span>
+adParamReturnValue = <span class="n">4</span>
+
+<span class="c"># ObjectStateEnum</span>
+adStateClosed    = <span class="n">0</span>
+adStateOpen      = <span class="n">1</span>
+adStateConnecting = <span class="n">2</span>
+adStateExecuting = <span class="n">4</span>
+adStateFetching  = <span class="n">8</span>
+
+<span class="c"># SchemaEnum (Connection.OpenSchema)</span>
+adSchemaColumns     = <span class="n">4</span>
+adSchemaIndexes     = <span class="n">12</span>
+adSchemaTables      = <span class="n">20</span>
+adSchemaPrimaryKeys = <span class="n">28</span>
+
+<span class="c"># AffectEnum, SearchDirectionEnum and GetRowsOptionEnum</span>
+adAffectCurrent  = <span class="n">1</span>
+adAffectGroup    = <span class="n">2</span>
+adAffectAll      = <span class="n">3</span>
+adSearchForward  = <span class="n">1</span>
+adSearchBackward = -<span class="n">1</span>
+adGetRowsRest    = -<span class="n">1</span>
+
+<span class="c"># PersistFormatEnum and SaveOptionsEnum (Recordset.Save, Stream.SaveToFile)</span>
+adPersistADTG       = <span class="n">0</span>
+adPersistXML        = <span class="n">1</span>
+adSaveCreateNotExist = <span class="n">1</span>
+adSaveCreateOverWrite = <span class="n">2</span>
+
+<span class="c"># StreamTypeEnum</span>
+adTypeBinary = <span class="n">1</span>
+adTypeText   = <span class="n">2</span>
+
+<span class="c"># EventStatusEnum (ADO events, the adStatus argument)</span>
+adStatusOK             = <span class="n">1</span>
+adStatusErrorsOccurred = <span class="n">2</span>
+adStatusCantDeny       = <span class="n">3</span>
+adStatusCancel         = <span class="n">4</span>
+adStatusUnwantedEvent  = <span class="n">5</span>
+
+<span class="c"># ADOX Constants (ADOX.Catalog)</span>
+
+<span class="c"># KeyTypeEnum</span>
+adKeyPrimary = <span class="n">1</span>
+adKeyForeign = <span class="n">2</span>
+adKeyUnique  = <span class="n">3</span>
+
+<span class="c"># ColumnAttributesEnum</span>
+adColFixed    = <span class="n">1</span>
+adColNullable = <span class="n">2</span></code></pre></div></details>
+<div class="pager"><a href="#p-errors"><small>Previous</small>Error messages</a><a class="next" href="#p-vb"><small>Next</small>From VBScript and Visual Basic</a></div>
+<footer class="site">WinCOM - COM for Ring, made with ringdoc.</footer>
+</article></section><section class="part" id="p-vb"><article>
+<h1>From VBScript and Visual Basic</h1><p class="lead">The same code in VBScript or Visual Basic, and in Ring.</p>
+<p>Most COM examples on the web are written in VBScript, VBA or Visual Basic. This table shows the same code using WinCOM:</p>
+<div class="tablewrap"><table><thead><tr><th>VBScript / Visual Basic</th><th>Ring (WinCOM)</th></tr></thead><tbody><tr><td><code>Set o = CreateObject("ADODB.Connection")</code></td><td><code>o = com_createobject("ADODB.Connection")</code></td></tr><tr><td><code>Set o = GetObject("winmgmts:")</code></td><td><code>o = com_getobject("winmgmts:")</code></td></tr><tr><td><code>x = o.Property</code></td><td><code>x = com_get(o, "Property")</code></td></tr><tr><td><code>x = o.Item("key")</code></td><td><code>x = com_get(o, 'Item("key")')</code> or <code>com_get(o, "Item", "key")</code></td></tr><tr><td><code>x = rs.Fields("Name").Value</code></td><td><code>x = com_get(rs, 'Fields("Name").Value')</code></td></tr><tr><td><code>o.Property = 5</code></td><td><code>com_set(o, "Property", 5)</code></td></tr><tr><td><code>Set cmd.ActiveConnection = conn</code></td><td><code>com_setref(cmd, "ActiveConnection", conn)</code></td></tr><tr><td><code>o.Method 1, "a"</code></td><td><code>com_invoke(o, "Method", 1, "a")</code></td></tr><tr><td><code>x = o.Method(1, "a")</code></td><td><code>x = com_invoke(o, "Method", 1, "a")</code></td></tr><tr><td><code>o.Method , , 3</code> (skipped arguments)</td><td><code>com_invoke(o, "Method", com_missing(), com_missing(), 3)</code></td></tr><tr><td><code>o.Method Name:="x"</code></td><td><code>com_invoke(o, "Method", com_named("Name", "x"))</code></td></tr><tr><td><code>For Each x In o.Items ... Next</code></td><td><code>aItems = com_items(com_get(o, "Items"))</code> then <code>for x in aItems ... next</code></td></tr><tr><td><code>True</code>, <code>False</code></td><td><code>com_bool(1)</code>, <code>com_bool(0)</code></td></tr><tr><td><code>Null</code></td><td><code>com_null()</code></td></tr><tr><td><code>#2026-01-05#</code> (date)</td><td><code>com_date("2026-01-05")</code></td></tr><tr><td><code>If IsNull(x) Then</code></td><td><code>x = com_get(...)</code> then <code>if com_wasnull()</code></td></tr><tr><td><code>Set o = Nothing</code></td><td><code>com_release(o)</code> (or let the garbage collector release it)</td></tr><tr><td><code>On Error Resume Next</code> / <code>Err.Description</code></td><td><code>try ... catch ... done</code> / <code>cCatchError</code></td></tr><tr><td><code>Dim WithEvents o</code> ... <code>Sub o_Event(...)</code></td><td><code>oEvents = com_connectevents(o)</code> then <code>com_onevent(oEvents, "Event", "handler()")</code></td></tr><tr><td><code>DoEvents</code></td><td><code>com_processmessages()</code></td></tr><tr><td>Constants like <code>adOpenStatic</code></td><td>Defined in <code>globals.ring</code> (ADO), or read using <code>com_constants()</code></td></tr></tbody></table></div>
+<p>Each call costs less than 1 microsecond for in-process objects (like <code>Scripting.Dictionary</code> and ADO), including the path.</p>
+<div class="pager"><a href="#p-source"><small>Previous</small>Source reference</a><a class="next" href="#p-threads-dcom"><small>Next</small>Threads and DCOM</a></div>
+<footer class="site">WinCOM - COM for Ring, made with ringdoc.</footer>
+</article></section><section class="part" id="p-threads-dcom"><article>
+<h1>Threads and DCOM</h1><p class="lead">COM from many threads, and objects on other computers.</p>
+<h2 id="p-threads-dcom-using-com-from-threads">Using COM from Threads<a class="anchor" href="#p-threads-dcom-using-com-from-threads">#</a></h2>
+<p>Each thread has its own COM apartment (Single-Threaded Apartment) and its own state (the last error, the last type, the current event). COM is initialized for each thread by the first <code>com_*()</code> function that it calls. Create the COM objects in the thread that uses them: don't pass a COM object from one thread to another (see <code>test28_threads.ring</code>).</p>
+<h2 id="p-threads-dcom-using-com-objects-on-other-computers-dcom">Using COM Objects on Other Computers (DCOM)<a class="anchor" href="#p-threads-dcom-using-com-objects-on-other-computers-dcom">#</a></h2>
+<p><code>com_createobject(cProgID, cServer)</code> creates the object on another computer:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>oExcel = com_createobject(<span class="s">"Excel.Application"</span>, <span class="s">"SERVER01"</span>)
+? com_get(oExcel, <span class="s">"Version"</span>)
+com_invoke(oExcel, <span class="s">"Quit"</span>)</code></pre></div>
+<ul><li>The object is created using the account of the user that runs the program (there is no parameter for another user name and password).</li><li>Both computers must accept this account (the same domain, or the same user name and password on computers in a workgroup), and the other computer must allow it: DCOM is enabled, the launch and access permissions of the class (<code>dcomcnfg</code>) and the firewall.</li><li>The class must be an out-of-process server (an EXE, like the Microsoft Office applications). In-process classes (DLLs, like <code>Scripting.Dictionary</code>) can't be created on other computers.</li><li>The ProgID is converted using the registry of this computer, so the class must be registered on this computer too, or use its CLSID (<code>"{...}"</code>).</li><li>The security settings of COM (authentication and impersonation levels) are the default settings of Windows.</li><li>Events from objects on other computers need the other computer to call this computer, so this computer must accept these calls (they often fail between computers in a workgroup).</li><li><code>com_getactiveobject()</code> and <code>com_getobject()</code> use this computer only (the running objects are listed for each computer).</li><li>Tested on one computer only (the computer name, <code>localhost</code> and <code>127.0.0.1</code>), not with a real second computer.</li></ul>
+<p>For WMI (system information and management) on other computers, DCOM is not needed in the program, and other credentials can be used:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># The current user</span>
+oWMI = com_getobject(<span class="s">"winmgmts:\\SERVER01\root\cimv2"</span>)
+
+<span class="c"># Another user (SWbemLocator.ConnectServer(Server, Namespace, User, Password))</span>
+oLocator = com_createobject(<span class="s">"WbemScripting.SWbemLocator"</span>)
+oWMI = com_invoke(oLocator, <span class="s">"ConnectServer"</span>, <span class="s">"SERVER01"</span>, <span class="s">"root\cimv2"</span>, <span class="s">"DOMAIN\User"</span>, cPassword)
+aSystems = com_items(com_invoke(oWMI, <span class="s">"ExecQuery"</span>, <span class="s">"SELECT Caption FROM Win32_OperatingSystem"</span>))</code></pre></div>
+<div class="pager"><a href="#p-vb"><small>Previous</small>From VBScript and Visual Basic</a><a class="next" href="#p-access"><small>Next</small>Access and limitations</a></div>
+<footer class="site">WinCOM - COM for Ring, made with ringdoc.</footer>
+</article></section><section class="part" id="p-access"><article>
+<h1>Access and limitations</h1><p class="lead">Notes about Microsoft Access and the known limitations.</p>
+<h2 id="p-access-notes-about-microsoft-access">Notes about Microsoft Access<a class="anchor" href="#p-access-notes-about-microsoft-access">#</a></h2>
+<p>These notes are about the Microsoft Access Database Engine (ACE). The same problems happen in VBScript and Visual Basic:</p>
+<ul><li>Use <code>adDate</code> (not <code>adDBTimeStamp</code>) for date parameters. With <code>adDBTimeStamp</code> the day and the month may be swapped (depends on the regional settings).</li><li>Executing the same <code>INSERT</code> command again with new parameter values may swap the day and the month of dates, or fail with Boolean values (<code>Data type mismatch in criteria expression</code>). Create a new <code>ADODB.Command</code> for each record, or add the records using <code>Recordset.AddNew()</code>. Commands that read data (<code>SELECT</code>) can be executed many times.</li><li><code>ADOX.Catalog.Create()</code> creates the database file and returns an open connection. Close the connection to unlock the file.</li><li><code>Connection.Execute()</code> returns a forward-only Recordset: use <code>Recordset.Open()</code> with <code>adUseClient</code> (or <code>adOpenKeyset</code>/<code>adOpenStatic</code>) for <code>RecordCount</code>, <code>Find</code>, <code>Filter</code> and <code>Sort</code>.</li><li>In SQL statements, dates are written as <code>#2026-01-05#</code>.</li><li><code>ADOX.Catalog</code> keeps the objects that it read. Call <code>Tables.Refresh</code>, <code>Views.Refresh</code> or <code>Procedures.Refresh</code> after changing the database.</li><li>Saved queries: <code>CREATE VIEW</code> (SELECT queries) and <code>CREATE PROCEDURE</code> (parameter and action queries), executed using <code>adCmdStoredProc</code> or <code>EXECUTE QueryName 'Value'</code>.</li><li>Compacting a database needs DAO (<code>DAO.DBEngine.120</code>, installed with the engine); <code>JRO.JetEngine</code> is available for 32-bit programs only.</li><li>Excel workbooks and CSV files can be used like databases (<code>Extended Properties='Excel 12.0 Xml;HDR=YES'</code> or <code>'text;HDR=YES;FMT=Delimited'</code>), without Microsoft Excel. Excel text columns are Memo columns.</li><li>The engine of new Microsoft Office versions (ACE 16) refuses queries that read other files from an Access connection (like <code>SELECT * FROM [Excel 12.0 Xml;DATABASE=file].[Sheet$]</code>): the error is <code>Operation is not supported for this type of object</code>. Open a connection to the file instead (see <code>test27_excel_and_csv_files.ring</code>). Jet (Ring 32-bit) supports these queries.</li></ul>
+<h2 id="p-access-known-limitations">Known Limitations<a class="anchor" href="#p-access-known-limitations">#</a></h2>
+<ul><li>DCOM uses the account of the user that runs the program and the default security settings of COM (see <a href="#p-threads-dcom-using-com-objects-on-other-computers-dcom">Using COM Objects on Other Computers</a>).</li></ul>
+<ul><li><code>ByRef</code> arguments must be created using <code>com_byref()</code>; other values are passed by value.</li><li>Events need an events interface that supports <code>IDispatch</code> (dispinterfaces, like ADO, Office and most Automation objects).</li><li>Objects that don't support <code>IDispatch</code> (early binding only interfaces) can't be used, except passing them to methods.</li><li>COM is initialized in the Single-Threaded Apartment of the thread that uses the functions (like Visual Basic). Don't share COM objects between Ring threads.</li><li>The OLE DB provider must have the same architecture as Ring (64-bit Ring needs a 64-bit provider).</li><li>Ring keeps some temporary values until the function returns, so a COM object may be released when the function returns (not immediately when the variable changes). Call <code>Close()</code> (for connections, recordsets and files), <code>Quit()</code> (for applications) or <code>com_release()</code> when you need it now.</li></ul>
+<div class="pager"><a href="#p-threads-dcom"><small>Previous</small>Threads and DCOM</a><span></span></div>
+<footer class="site">WinCOM - COM for Ring, made with ringdoc.</footer>
+</article></section></main>
+<script>/* a short code block stays on one page; a long one may be split */
+document.querySelectorAll('.code').forEach(function (c) { if (c.offsetHeight < 480) { c.classList.add('keep'); } });</script></body></html>
